@@ -1,94 +1,44 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gold Miner — hookah &amp; stories</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#555;--line:#000;--gold:#FFD600;--gold-hover:#FFE14D;--font:"Montserrat","Segoe UI",Arial,sans-serif;color-scheme:light}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font)}
-img{max-width:100%;display:block}a{color:inherit}p{margin:0}
-.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-weight:800;text-transform:uppercase;line-height:1;margin:0}
-h1{font-size:clamp(36px,6vw,84px)}h2{font-size:clamp(30px,4.2vw,56px)}h3{font-size:20px}
-.muted{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;border:1.5px solid #000;text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
-.btn-gold{background:var(--gold);color:#000}.btn-gold:hover{background:var(--gold-hover)}
-.btn-ghost{background:#fff;color:#000}.btn-ghost:hover{background:#000;color:#fff}
-.btn-black{background:#000;color:var(--gold)}
-.badge{display:inline-block;background:var(--gold);color:#000;border:1.5px solid #000;border-radius:999px;padding:6px 18px;font-weight:700;font-size:14px}
-.hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1.5px solid #000}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;flex-direction:column;text-decoration:none;font-weight:800;font-size:22px;line-height:1}
-.logo small{font-size:12px;font-weight:500}
-nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-.cnt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:1.5px solid #000;font-size:12px;font-weight:800;margin-left:6px}
-.hero{position:relative;min-height:80vh;display:flex;align-items:center;border-bottom:1.5px solid #000;background:#fff url("img/hero.jpg") right center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,.7) 60%,rgba(255,255,255,0) 100%)}
-.hero .wrap{position:relative;padding:80px 0}.hero h1{max-width:700px;margin:22px 0}.hero p{max-width:560px;font-size:20px;color:var(--muted)}
-.hero .row{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
-section{padding:80px 0}
-.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
-.link{text-decoration:none;font-weight:500;border-bottom:1.5px solid #000;padding-bottom:2px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{text-decoration:none}
-.card .ph{aspect-ratio:3/4;border:1.5px solid #000;border-radius:24px;background:#fff;overflow:hidden;display:grid;place-items:center}
-.card .ph img{width:100%;height:100%;object-fit:contain}
-.card .row{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-weight:800;text-transform:uppercase;font-size:20px}
-.card:hover .ph{background:#FFFBE0}
-.promo{background:var(--gold);border:1.5px solid #000;border-radius:36px;padding:70px 60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-.promo h2{font-size:clamp(36px,5vw,72px);margin-top:18px}.promo p{font-size:18px;margin-bottom:24px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.fc{border:1.5px solid #000;border-radius:28px;padding:28px;background:#fff}
-.fc .big{display:inline-block;background:var(--gold);border:1.5px solid #000;border-radius:18px;padding:18px 26px;font-size:clamp(30px,3.4vw,48px);font-weight:900;margin-bottom:22px}
-.fc h3{margin-bottom:10px}
-footer{border-top:1.5px solid #000;padding:60px 0}
-.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
-footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase}
-footer a{display:block;text-decoration:none;color:var(--muted);margin-bottom:10px}footer a:hover{color:#000;text-decoration:underline}
-@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg{grid-template-columns:1fr}.promo{padding:40px 24px}.hero::before{background:rgba(255,255,255,.82)}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hdr"><div class="wrap hdr-in">
-<a class="logo" href="#">Gold Miner<small>hookah &amp; stories</small></a>
-<nav><a href="#catalog">Каталог</a><a href="#builder">Конструктор</a><a href="#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt">0</span></a></nav>
+<a class="logo" href="index.html">Gold Miner<small>hookah &amp; stories</small></a>
+<nav><a href="catalog.html">Каталог</a><a href="#builder">Конструктор</a><a href="#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt">0</span></a></nav>
 </div></header>
-
 <main>
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="ghost" aria-hidden="true">gold miner</div><div class="wrap">
 <span class="badge">hookah &amp; stories</span>
-<h1>Кальян со своей историей</h1>
+<h1>Кальян со своей историей</h1>
 <p>Шахты Freestyle, Saint-P и Lil: минимализм, современный дизайн и надёжность. Сделано на Урале.</p>
-<div class="row"><a class="btn btn-gold" href="#builder">Собрать комплект</a><a class="btn btn-ghost" href="#catalog">Смотреть каталог</a></div>
+<div class="row"><a class="btn btn-gold" href="#builder">Собрать комплект</a><a class="btn" href="catalog.html">Смотреть каталог</a></div>
 </div></div>
-
 <section id="catalog"><div class="wrap">
-<div class="head"><h2>Каталог</h2><a class="link" href="#">Все модели (43)</a></div>
+<div class="head"><h2>Каталог</h2><a class="link" href="catalog.html">Все модели (43)</a></div>
 <div class="grid4">
-<a class="card" href="#"><div class="ph"><img src="img/speed.jpg" alt="Speed"></div><div class="row"><span>Speed</span><span>5 200 ₽</span></div><p class="muted">Freestyle Color, шахта</p></a>
-<a class="card" href="#"><div class="ph"><img src="img/lava.jpg" alt="Lava"></div><div class="row"><span>Lava</span><span>5 400 ₽</span></div><p class="muted">Saint-P, шахта</p></a>
-<a class="card" href="#"><div class="ph"><img src="img/yellow.jpg" alt="Yellow"></div><div class="row"><span>Yellow</span><span>5 200 ₽</span></div><p class="muted">Lil-MONO, шахта</p></a>
-<a class="card" href="#"><div class="ph"><img src="img/black-and-yellow.jpg" alt="Black and Yellow"></div><div class="row"><span>Black and Yellow</span><span>6 200 ₽</span></div><p class="muted">Lil-DUO, шахта</p></a>
+<a class="card" href="product.html"><div class="ph"><img src="img/speed.jpg" alt="Speed"></div><div class="row"><span>Speed</span><span>5 200 ₽</span></div><p class="muted">Freestyle Color, шахта</p></a>
+<a class="card" href="product.html"><div class="ph"><img src="img/lava.jpg" alt="Lava"></div><div class="row"><span>Lava</span><span>5 400 ₽</span></div><p class="muted">Saint-P, шахта</p></a>
+<a class="card" href="product.html"><div class="ph"><img src="img/yellow.jpg" alt="Yellow"></div><div class="row"><span>Yellow</span><span>5 200 ₽</span></div><p class="muted">Lil-MONO, шахта</p></a>
+<a class="card" href="product.html"><div class="ph"><img src="img/black-and-yellow.jpg" alt="Black and Yellow"></div><div class="row"><span>Black and Yellow</span><span>6 200 ₽</span></div><p class="muted">Lil-DUO, шахта</p></a>
 </div></div></section>
-
 <section id="builder" style="padding-top:0"><div class="wrap"><div class="promo">
-<div><span class="badge" style="background:#000;color:var(--gold)">Акция</span><h2>Комплект в поход</h2></div>
+<div><span class="badge">Акция</span><h2>Комплект в поход</h2></div>
 <div><p>Шахта Lil, колба Lil и сумка вместе со скидкой 10%. Соберите комплект в конструкторе, скидка применится к заявке.</p><a class="btn btn-black" href="#">Собрать комплект</a></div>
 </div></div></section>
-
 <section id="info" style="padding-top:0"><div class="wrap feat">
 <div class="fc"><div class="big">AISI 304</div><h3>Пищевая сталь</h3><p class="muted">Нержавеющая сталь, авиационный анодированный алюминий и немецкий полиацеталь. Срок службы более 45 лет.</p></div>
 <div class="fc"><div class="big">2 кольца</div><h3>Полностью разборная</h3><p class="muted">Коннектор под шланг держится на двух уплотнительных кольцах. Принт и цвет не облезают от ударов и истирания.</p></div>
 <div class="fc"><div class="big">Урал</div><h3>Сделано на Урале</h3><p class="muted">Каждая шахта приходит в подарочной упаковке с фирменным мундштуком с гравировкой.</p></div>
 </div></section>
 </main>
-
 <footer><div class="wrap fg">
-<div><a class="logo" href="#" style="font-size:26px;margin:0">Gold Miner<small>hookah &amp; stories</small></a></div>
-<div><h4>Магазин</h4><a href="#catalog">Каталог</a><a href="#builder">Конструктор</a><a href="#">Lil</a><a href="#">Аксессуары</a></div>
+<div><a class="logo" href="index.html" style="font-size:26px">Gold Miner<small>hookah &amp; stories</small></a></div>
+<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="#builder">Конструктор</a><a href="#">Lil</a><a href="#">Аксессуары</a></div>
 <div><h4>Покупателям</h4><a href="#">Получение и оплата</a><a href="#">Гарантия</a><a href="#">Уход за кальяном</a></div>
 <div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="#">Контакты</a></div>
 </div></footer>
