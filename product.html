@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolf — Freestyle Black — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="logo" href="index.html">Gold Miner<small>hookah &amp; stories</small></a>
+<nav><a class="on" href="catalog.html">Каталог</a><a href="index.html#builder">Конструктор</a><a href="index.html#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt" id="cnt">0</span></a></nav>
+</div></header>
+<main class="wrap">
+<div class="crumbs"><a href="catalog.html">Каталог</a> / <a href="catalog.html">Freestyle</a> / Wolf</div>
+<div class="pg">
+<div class="gal">
+<div class="main"><img src="img/products/wolf.jpg" alt="Wolf"></div>
+<div class="ths">
+<div class="th"><img src="img/products/wolf-1.jpg" alt=""></div>
+<div class="th"><img src="img/products/wolf-2.jpg" alt=""></div>
+<div class="th"><img src="img/products/wolf-3.jpg" alt=""></div>
+<div class="th"><img src="img/products/wolf-4.jpg" alt=""></div>
+</div>
+</div>
+<div class="info">
+<div class="sub">Шахта для кальяна Freestyle Black</div>
+<h1>Wolf</h1>
+<div class="price"><b>Цена</b>5 200 ₽</div>
+<p class="desc">Шахта с уникальным дизайном и эффектной асимметричной продувкой. Принт нанесён по специальной технологии: не облезает и не боится ударов и истирания.</p>
+<div class="vars-l">Другие варианты Freestyle Black: <b>10</b></div>
+<div class="vars" id="vars"></div>
+<div class="btns">
+<button class="btn btn-gold" id="add">Добавить в заявку</button>
+<a class="btn" href="index.html#builder">Собрать комплект с этой шахтой</a>
+</div>
+<details open><summary>Характеристики</summary>
+<div class="spec"><div><span>Линейка</span><span>Freestyle Black</span></div><div><span>Дизайн</span><span>Wolf</span></div><div><span>Материалы</span><span>Сталь AISI 304, анодированный алюминий, порошковая краска, полиацеталь</span></div><div><span>Продувка</span><span>Асимметричная</span></div><div><span>Конструкция</span><span>Полностью разборная, 2 уплотнительных кольца</span></div></div>
+</details>
+<details><summary>Комплектация</summary>
+<ol><li>Шахта</li><li>Мундштук</li><li>Блюдце</li><li>Упаковка</li><li>Уплотнитель для колбы</li><li>Уплотнитель для чаши</li><li>Шланг Soft Touch</li></ol>
+</details>
+<details><summary>Получение</summary>
+<p class="muted" style="margin-top:14px;font-size:14px">Текст о доставке и самовывозе будет добавлен позже.</p>
+</details>
+</div>
+</div>
+</main>
+<script>
+const v=document.getElementById("vars");
+for(let i=1;i<=10;i++){v.insertAdjacentHTML("beforeend",`<button class="sw${i===1?" on":""}" aria-label="\u0412\u0430\u0440\u0438\u0430\u043d\u0442 ${i}"><img src="img/products/wolf-var${i}.jpg" alt=""></button>`)}
+v.onclick=e=>{const b=e.target.closest(".sw");if(!b)return;v.querySelectorAll(".sw").forEach(s=>s.classList.toggle("on",s===b))};
+let n=+(localStorage.getItem("gm_cnt")||0);const c=document.getElementById("cnt");c.textContent=n;
+document.getElementById("add").onclick=()=>{n++;localStorage.setItem("gm_cnt",n);c.textContent=n};
+</script>
+</body>
+</html>

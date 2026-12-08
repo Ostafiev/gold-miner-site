@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="logo" href="index.html">Gold Miner<small>hookah &amp; stories</small></a>
+<nav><a class="on" href="catalog.html">Каталог</a><a href="index.html#builder">Конструктор</a><a href="index.html#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt">0</span></a></nav>
+</div></header>
+<main class="wrap">
+<h1 class="page-h">Каталог</h1>
+<div class="bar">
+<div class="chips" id="chips">
+<button class="chip on" data-f="all">Все</button><button class="chip" data-f="Freestyle">Freestyle</button><button class="chip" data-f="Saint-P">Saint-P</button><button class="chip" data-f="Lil">Lil</button><button class="chip" data-f="acc">Аксессуары</button>
+</div>
+<label class="sort">Сортировка <select id="sort"><option value="line">По линейкам</option><option value="asc">Дешёвые</option><option value="desc">Дорогие</option></select></label>
+</div>
+<div id="lines"></div>
+</main>
+<script>
+/* Данные каталога: добавляйте модели сюда (всего на сайте 43) */
+const P=[
+{n:"Wolf",l:"Freestyle Black",g:"Freestyle",p:5200,i:"img/products/wolf.jpg"},
+{n:"Speed",l:"Freestyle Color",g:"Freestyle",p:5200,i:"img/products/speed.jpg"},
+{n:"Lava",l:"Saint-P",g:"Saint-P",p:5400,i:"img/products/lava.jpg"},
+{n:"Yellow",l:"Lil-MONO",g:"Lil",p:5200,i:"img/products/yellow.jpg"},
+{n:"Black and Yellow",l:"Lil-DUO",g:"Lil",p:6200,i:"img/products/black-and-yellow.jpg"}
+];
+const fmt=n=>n.toLocaleString("ru-RU")+" \u20bd";
+let F="all",S="line";
+function render(){
+ let a=P.filter(x=>F==="all"||x.g===F);
+ const root=document.getElementById("lines");root.innerHTML="";
+ if(!a.length){root.innerHTML='<p class="muted line">\u0412 \u044d\u0442\u043e\u0439 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u043f\u043e\u043a\u0430 \u043f\u0443\u0441\u0442\u043e.</p>";return}
+ const card=x=>`<a class="card" href="product.html"><div class="ph"><img src="${x.i}" alt="${x.n}"></div><div class="row"><span>${x.n}</span><span>${fmt(x.p)}</span></div><p class="muted">${x.l}, \u0448\u0430\u0445\u0442\u0430</p></a>`;
+ if(S!=="line"){a.sort((x,y)=>S==="asc"?x.p-y.p:y.p-x.p);root.innerHTML='<div class="line"><div class="grid">'+a.map(card).join("")+"</div></div>";return}
+ [...new Set(a.map(x=>x.l))].forEach(l=>{const g=a.filter(x=>x.l===l);
+  root.insertAdjacentHTML("beforeend",`<section class="line"><div class="line-h"><h2>${l}</h2><span>${fmt(g[0].p)}</span></div><div class="grid">${g.map(card).join("")}</div></section>`)})
+}
+document.getElementById("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;F=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));render()};
+document.getElementById("sort").onchange=e=>{S=e.target.value;render()};
+render();
+</script>
+</body>
+</html>
