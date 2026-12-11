@@ -10,6 +10,7 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;line-height:1;margin:0}
 .hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1.5px solid #000}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;flex-direction:column;text-decoration:none;font-weight:800;font-size:22px;line-height:1}.logo small{font-size:12px;font-weight:500}
+.logo img{height:48px;width:auto;max-width:none}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:hover,nav a.on{text-decoration:underline}
 .cnt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:1.5px solid #000;font-size:12px;font-weight:800;margin-left:6px}
 .page-h{font-size:clamp(48px,9vw,120px);padding:60px 0 40px}
