@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оптовикам — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
+<nav><a href="catalog.html">Каталог</a><a href="index.html#builder">Конструктор</a><a href="index.html#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt" id="cnt">0</span></a></nav>
+</div></header>
+<main class="wrap doc">
+<h1>Оптовикам</h1>
+<p>Gold Miner — шахты для кальяна, сделанные на Урале. Мы работаем с магазинами, кальянными и дистрибьюторами: линейки Freestyle, Saint-P и Lil в наличии, аксессуары и комплектующие к ним.</p>
+<h2>Как устроены оптовые цены</h2>
+<p>Есть три уровня оптовых цен. Уровень зависит от общей суммы заказа, в неё входят и шахты, и аксессуары:</p>
+<ul>
+<li>ОПТ 1 — от 17 000 ₽, ориентировочно 5–19 шахт;</li>
+<li>ОПТ 2 — от 60 000 ₽, ориентировочно 20–49 шахт;</li>
+<li>Крупный опт — от 140 000 ₽, от 50 шахт.</li>
+</ul>
+<p>Цены указаны без НДС. При отгрузке с НДС стоимость корректируется на сумму НДС.</p>
+<h2>Как начать</h2>
+<ol>
+<li>Оставьте заявку ниже.</li>
+<li>Мы пришлём актуальный оптовый прайс с бланком заказа и остатками.</li>
+<li>Менеджер поможет собрать заказ и согласует детали.</li>
+</ol>
+<h2>Заявка для оптовиков</h2>
+<form class="wf" id="wf">
+<label>Имя<input name="name" required autocomplete="name"></label>
+<label>Компания или магазин<input name="company" required autocomplete="organization"></label>
+<label>Город<input name="city" autocomplete="address-level2"></label>
+<label>Телефон<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Почта<input name="email" type="email" autocomplete="email"></label>
+<label>Комментарий<textarea name="msg" rows="4" placeholder="Какие линейки и объёмы интересуют"></textarea></label>
+<button class="btn btn-gold" type="submit">Отправить заявку</button>
+<p class="hint">По кнопке откроется ваша почта с готовым письмом на gmhookah@yandex.ru. Можно также позвонить: <a href="tel:+79045461712">+7 904 546-17-12</a>.</p>
+</form>
+</main>
+<footer></footer>
+<script src="app.js"></script>
+<script>
+GM.cnt();
+document.getElementById("wf").onsubmit=e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),g=k=>f.get(k)||"—";
+ const body=["Имя: "+g("name"),"Компания: "+g("company"),"Город: "+g("city"),"Телефон: "+g("phone"),"Почта: "+g("email"),"","Комментарий: "+g("msg")].join("\n");
+ location.href="mailto:gmhookah@yandex.ru?subject="+encodeURIComponent("Оптовая заявка: "+g("company"))+"&body="+encodeURIComponent(body);
+};
+</script>
+</body>
+</html>
