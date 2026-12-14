@@ -42,6 +42,7 @@ ${isAcc?"":`<div class="vars-l">Другие варианты ${p.lineName}: <b>
 <div class="vars">${same.map(x=>`<a class="sw${x.id===p.id?" on":""}" href="product.html?id=${x.id}" title="${x.name}${x.color?" — "+x.color:""}"><img src="${x.photo}" alt="${x.name}"></a>`).join("")}</div>`}
 <div class="btns">
 <button class="btn btn-gold" id="add">Добавить в заявку</button>
+<button class="btn fav-btn${GM.fav.has(p.id)?" on":""}" type="button" data-fav="${p.id}" aria-pressed="${GM.fav.has(p.id)}">${GM.heart} В избранное</button>
 <a class="btn" href="request.html">Перейти к заявке</a>
 </div>
 <details open><summary>Характеристики</summary>

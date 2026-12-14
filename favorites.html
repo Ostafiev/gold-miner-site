@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Избранное — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header class="hdr"></header>
+<main class="wrap" style="padding:40px 0 100px">
+<h1 class="page-h">Избранное</h1>
+<div id="fv"></div>
+</main>
+<footer></footer>
+<script src="app.js"></script>
+<script>
+GM.cnt();
+GM.load().then(d=>{
+ const fv=document.getElementById("fv");
+ const draw=()=>{
+  const items=GM.fav.get().map(i=>d.products.find(p=>p.id===i)).filter(Boolean);
+  fv.innerHTML=items.length?'<div class="line"><div class="grid">'+items.map(GM.card).join("")+'</div></div>':'<div class="empty"><p>В избранном пока пусто.</p><p style="margin-top:20px"><a class="btn btn-gold" href="catalog.html">Перейти в каталог</a></p></div>'};
+ GM.onFavChange=draw;draw();
+});
+</script>
+</body>
+</html>
