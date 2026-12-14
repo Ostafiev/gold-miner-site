@@ -36,7 +36,7 @@ const GM={
   const f=document.querySelector("footer");if(!f)return;
   f.innerHTML=`<div class="wrap fg">
 <div><a class="logo" href="index.html"><img src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
-<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="request.html">Заявка</a><a href="index.html#about">О нас</a></div>
+<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="catalog.html">Конструктор</a><a href="request.html">Заявка</a><a href="index.html#about">О нас</a></div>
 <div><h4>Покупателям</h4><a href="index.html#faq">Вопросы и ответы</a><a href="warranty.html">Гарантия</a><a href="wholesale.html">Оптовикам</a></div>
 <div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="https://taplink.cc/goldminer" target="_blank" rel="noopener">Соцсети</a></div>
 </div>
