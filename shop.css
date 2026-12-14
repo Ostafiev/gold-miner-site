@@ -1,0 +1,6 @@
+.card .ph img{padding:8px}
+.gal .main img{padding:16px}
+.gal .th{cursor:pointer}.gal .th.on{outline:3px solid var(--gold);outline-offset:1px}
+.gal .th img{padding:6px}
+a.sw{display:block}.sw img{object-fit:contain;padding:2px}
+.empty{padding:80px 0;text-align:center}
