@@ -32,6 +32,19 @@ nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-wei
 section{padding:80px 0}
 .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
 .link{text-decoration:none;font-weight:500;border-bottom:1.5px solid #000;padding-bottom:2px}
+.cats{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:680px}
+.cat{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:32px;border:1.5px solid #000;border-radius:32px;background:#f5f5f5;text-decoration:none;transition:.2s}
+.cat:hover{background:#FFFBE0}
+.cat.big{grid-row:1/3}
+.cat.gold{background:var(--gold)}.cat.gold:hover{background:var(--gold-hover)}
+.cat h3{font-size:clamp(30px,3.6vw,52px)}
+.cat .n{margin-top:10px;font-size:14px;color:var(--muted)}.cat.gold .n{color:#000}
+.cat .go{position:relative;z-index:1;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid #000;background:#fff;font-size:22px;font-weight:700}
+.cat > div:first-child{position:relative;z-index:1}
+.pics{position:absolute;right:20px;bottom:0;height:72%;display:flex;align-items:flex-end}
+.cat.big .pics{height:82%}
+.pics img{height:100%;width:auto;max-width:none;object-fit:contain}
+.pics img+img{margin-left:-36px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{text-decoration:none}
 .card .ph{aspect-ratio:3/4;border:1.5px solid #000;border-radius:24px;background:#f5f5f5;overflow:hidden;display:grid;place-items:center}
@@ -51,7 +64,7 @@ footer .logo img{height:180px;width:auto;max-width:100%}
 footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
 footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
 footer a.logo{display:inline-block;margin-bottom:0}
-@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg{grid-template-columns:1fr}.promo{padding:40px 24px}.hero{background-image:url("extra/heroM.webp")}.hero::before{background:rgba(255,255,255,.82)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}}
+@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg{grid-template-columns:1fr}.promo{padding:40px 24px}.hero{background-image:url("extra/heroM.webp")}.hero::before{background:rgba(255,255,255,.82)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cats{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.cat,.cat.big{grid-row:auto;min-height:300px;padding:24px}.cat.big{min-height:380px}}
 </style>
 </head>
 <body>
@@ -69,7 +82,15 @@ footer a.logo{display:inline-block;margin-bottom:0}
 </div></div>
 
 <section id="catalog"><div class="wrap">
-<div class="head"><h2>Каталог</h2><a class="link" id="all" href="catalog.html">Все модели</a></div>
+<div class="head"><h2>Каталог</h2></div>
+<div class="cats">
+<a class="cat big" href="catalog.html"><div><h3>Шахты</h3><p class="n" id="n-shaft"></p></div><span class="go">→</span><div class="pics"><img src="products/sp-lava.webp" alt=""><img src="products/fsc-speed.webp" alt=""><img src="products/lm-yellow.webp" alt=""></div></a>
+<a class="cat" href="catalog.html?g=%D0%90%D0%BA%D1%81%D0%B5%D1%81%D1%81%D1%83%D0%B0%D1%80%D1%8B"><div><h3>Аксессуары</h3><p class="n" id="n-acc"></p></div><span class="go">→</span><div class="pics"><img src="extra/bag.webp" alt=""><img src="extra/flask.webp" alt=""></div></a>
+<a class="cat gold" href="#builder"><div><h3>Комплекты</h3><p class="n">Шахта + колба + сумка, скидка 10%</p></div><span class="go">→</span><div class="pics"><img src="products/lm-black.webp" alt=""><img src="extra/flask.webp" alt=""><img src="extra/bag.webp" alt=""></div></a>
+</div></div></section>
+
+<section id="popular" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Популярное</h2><a class="link" id="all" href="catalog.html">Все модели</a></div>
 <div class="grid4" id="feat"></div></div></section>
 
 <section id="builder" style="padding-top:0"><div class="wrap"><div class="promo">
@@ -84,19 +105,18 @@ footer a.logo{display:inline-block;margin-bottom:0}
 </div></section>
 </main>
 
-<footer><div class="wrap fg">
-<div><a class="logo" href="index.html"><img src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
-<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="#builder">Конструктор</a><a href="#">Lil</a><a href="#">Аксессуары</a></div>
-<div><h4>Покупателям</h4><a href="#">Получение и оплата</a><a href="#">Гарантия</a><a href="#">Уход за кальяном</a></div>
-<div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="#">Контакты</a></div>
-</div></footer>
+<footer></footer>
 <script src="app.js"></script>
 <script>
 GM.cnt();
+const pl=(n,a,b,c)=>{const m=n%100,k=n%10;return n+" "+(m>10&&m<20?c:k===1?a:k>1&&k<5?b:c)};
 GM.load().then(d=>{
  const ids=["fsc-speed","sp-lava","lm-yellow","ld-black-and-yellow"];
  document.getElementById("feat").innerHTML=ids.map(i=>d.products.find(p=>p.id===i)).filter(Boolean).map(GM.card).join("");
  document.getElementById("all").textContent="Все модели ("+d.products.length+")";
+ const acc=d.products.filter(p=>p.line==="acc").length;
+ document.getElementById("n-shaft").textContent=pl(d.products.length-acc,"модель","модели","моделей");
+ document.getElementById("n-acc").textContent=pl(acc,"товар","товара","товаров");
 });
 </script>
 </body>

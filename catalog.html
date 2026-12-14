@@ -21,15 +21,10 @@
 </div>
 <div id="lines"></div>
 </main>
-<footer><div class="wrap fg">
-<div><a class="logo" href="index.html"><img src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
-<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="index.html#builder">Конструктор</a><a href="#">Lil</a><a href="#">Аксессуары</a></div>
-<div><h4>Покупателям</h4><a href="#">Получение и оплата</a><a href="#">Гарантия</a><a href="#">Уход за кальяном</a></div>
-<div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="#">Контакты</a></div>
-</div></footer>
+<footer></footer>
 <script src="app.js"></script>
 <script>
-let D,F="all",S="line";
+let D,F=new URLSearchParams(location.search).get("g")||"all",S="line";
 const chips=document.getElementById("chips"),root=document.getElementById("lines");
 function render(){
  let a=D.products.filter(x=>F==="all"||x.group===F);
@@ -42,7 +37,8 @@ function render(){
 GM.cnt();
 GM.load().then(d=>{D=d;
  const groups=[...new Set(d.products.map(p=>p.group))];
- chips.innerHTML='<button class="chip on" data-f="all">Все</button>'+groups.map(g=>`<button class="chip" data-f="${g}">${g}</button>`).join("");
+ if(F!=="all"&&!groups.includes(F))F="all";
+ chips.innerHTML=`<button class="chip${F==="all"?" on":""}" data-f="all">Все</button>`+groups.map(g=>`<button class="chip${g===F?" on":""}" data-f="${g}">${g}</button>`).join("");
  render()});
 chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;F=b.dataset.f;chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));render()};
 document.getElementById("sort").onchange=e=>{S=e.target.value;render()};
