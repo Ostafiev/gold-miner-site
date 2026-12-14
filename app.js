@@ -69,8 +69,9 @@ const GM={
   act(groups[0])},
  footer(){
   const f=document.querySelector("footer");if(!f)return;
-  f.innerHTML=`<div class="wrap fg">
-<div><a class="logo" href="index.html"><img src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
+  f.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gmblk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.2" intercept="-0.2"/><feFuncG type="linear" slope="1.2" intercept="-0.2"/><feFuncB type="linear" slope="1.2" intercept="-0.2"/></feComponentTransfer></filter></svg>
+<div class="wrap fg">
+<div><a class="logo" href="index.html"><img style="filter:url(#gmblk)" src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
 <div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="catalog.html">Конструктор</a><a href="request.html">Заявка</a><a href="favorites.html">Избранное</a></div>
 <div><h4>Покупателям</h4><a href="index.html#faq">Вопросы и ответы</a><a href="warranty.html">Гарантия</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a></div>
 <div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="https://taplink.cc/goldminer" target="_blank" rel="noopener">Соцсети</a></div>
@@ -127,6 +128,7 @@ const GM={
 .mpanel{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:14px 22px;border-radius:999px;z-index:100;font-weight:600;display:flex;gap:16px;align-items:center;max-width:calc(100% - 32px)}
 .toast a{color:#FFD600;font-weight:700}
+footer{background:#000!important}
 @media(max-width:900px){.burger{display:block}.dnav{display:none}
 .hdr-in{justify-content:space-between}
 .hdr.open .mpanel{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1.5px solid #000;padding:8px 20px 20px}
