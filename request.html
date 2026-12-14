@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header class="hdr"></header>
+<main class="wrap doc">
+<h1>Заявка</h1>
+<div id="items"></div>
+<form class="wf" id="rf" hidden>
+<h2 style="margin:20px 0 0">Контакты</h2>
+<label>Имя<input name="name" required autocomplete="name"></label>
+<label>Телефон<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Почта<input name="email" type="email" autocomplete="email"></label>
+<label>Комментарий<textarea name="msg" rows="3" placeholder="Пожелания по заказу, город доставки"></textarea></label>
+<label class="chk"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных для связи по заявке</span></label>
+<div class="row2"><button class="btn btn-gold" type="submit">Отправить заявку</button><button class="btn btn-ghost" type="button" id="copy">Скопировать текст заявки</button></div>
+<p class="hint">По кнопке откроется ваша почта с готовым письмом на gmhookah@yandex.ru. Если почта не открылась, скопируйте текст и отправьте его нам любым удобным способом или позвоните: <a href="tel:+79045461712">+7 904 546-17-12</a>.</p>
+<div class="sent" id="sent" hidden>Письмо подготовлено. После отправки в почте мы свяжемся с вами. Состав заявки сохранён на этой странице.</div>
+</form>
+</main>
+<footer></footer>
+<script src="app.js"></script>
+<script>
+GM.cnt();
+GM.load().then(d=>{
+ const by=Object.fromEntries(d.products.map(p=>[p.id,p]));
+ const box=document.getElementById("items"),rf=document.getElementById("rf");
+ const rows=()=>GM.cart.get().map(x=>({p:by[x.id],q:x.q})).filter(x=>x.p);
+ const title=p=>p.line==="acc"?p.name:p.lineName+" "+p.name+(p.color?" ("+p.color+")":"");
+ const total=()=>rows().reduce((s,x)=>s+x.p.price*x.q,0);
+ const text=()=>{
+  const f=new FormData(rf),g=k=>f.get(k)||"—";
+  return ["Заявка с сайта Gold Miner","",...rows().map((x,i)=>(i+1)+". "+title(x.p)+" — "+x.q+" шт. × "+GM.fmt(x.p.price)+" = "+GM.fmt(x.p.price*x.q)),"","Итого ориентировочно: "+GM.fmt(total()),"","Имя: "+g("name"),"Телефон: "+g("phone"),"Почта: "+g("email"),"Комментарий: "+g("msg")].join("\n")};
+ function draw(){
+  const r=rows();
+  if(!r.length){box.innerHTML='<div class="empty"><p>Заявка пока пустая.</p><p style="margin-top:20px"><a class="btn btn-gold" href="catalog.html">Перейти в каталог</a></p></div>';rf.hidden=true;return}
+  rf.hidden=false;
+  box.innerHTML=r.map(({p,q})=>`<div class="ri"><img src="${p.photo}" alt=""><div><div class="nm">${p.line==="acc"?p.name:p.lineName+" "+p.name}</div>${p.color?`<div class="sub">${p.color}</div>`:""}<div class="sub">${GM.fmt(p.price)} за шт.</div></div><div class="rt"><div class="qty"><button type="button" data-a="-" data-id="${p.id}" aria-label="Меньше">−</button><span>${q}</span><button type="button" data-a="+" data-id="${p.id}" aria-label="Больше">+</button></div><b>${GM.fmt(p.price*q)}</b><button class="rm" type="button" data-a="x" data-id="${p.id}">Удалить</button></div></div>`).join("")+`<div class="rtotal"><span>Ориентировочно</span><span>${GM.fmt(total())}</span></div><p class="hint">Итоговая сумма и наличие подтверждаются менеджером.</p>`}
+ box.onclick=e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const id=b.dataset.id,cur=(GM.cart.get().find(x=>x.id===id)||{q:0}).q;
+  GM.cart.set(id,b.dataset.a==="+"?cur+1:b.dataset.a==="-"?cur-1:0);draw()};
+ rf.onsubmit=e=>{
+  e.preventDefault();
+  location.href="mailto:gmhookah@yandex.ru?subject="+encodeURIComponent("Заявка с сайта Gold Miner")+"&body="+encodeURIComponent(text());
+  document.getElementById("sent").hidden=false};
+ document.getElementById("copy").onclick=e=>{
+  const b=e.target;
+  (navigator.clipboard?navigator.clipboard.writeText(text()):Promise.reject()).then(()=>{b.textContent="Скопировано"},()=>{b.textContent="Не удалось скопировать"});
+  setTimeout(()=>{b.textContent="Скопировать текст заявки"},2500)};
+ draw();
+});
+</script>
+</body>
+</html>

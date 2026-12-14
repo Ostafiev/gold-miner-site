@@ -9,10 +9,7 @@
 <link rel="stylesheet" href="shop.css">
 </head>
 <body>
-<header class="hdr"><div class="wrap hdr-in">
-<a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
-<nav><a class="on" href="catalog.html">Каталог</a><a href="index.html#builder">Конструктор</a><a href="index.html#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt" id="cnt">0</span></a></nav>
-</div></header>
+<header class="hdr"></header>
 <main class="wrap" id="root"></main>
 <footer></footer>
 <script src="app.js"></script>
@@ -42,10 +39,10 @@ GM.load().then(d=>{
 <p class="stock">${GM.stock(p.stock)}</p>
 <p class="desc">${p.desc}</p>
 ${isAcc?"":`<div class="vars-l">Другие варианты ${p.lineName}: <b>${same.length-1}</b></div>
-<div class="vars">${same.map(x=>`<a class="sw${x.id===p.id?" on":""}" href="product.html?id=${x.id}" title="${x.name}"><img src="${x.photo}" alt="${x.name}"></a>`).join("")}</div>`}
+<div class="vars">${same.map(x=>`<a class="sw${x.id===p.id?" on":""}" href="product.html?id=${x.id}" title="${x.name}${x.color?" — "+x.color:""}"><img src="${x.photo}" alt="${x.name}"></a>`).join("")}</div>`}
 <div class="btns">
 <button class="btn btn-gold" id="add">Добавить в заявку</button>
-<a class="btn" href="index.html#builder">Собрать комплект${isAcc?"":" с этой шахтой"}</a>
+<a class="btn" href="request.html">Перейти к заявке</a>
 </div>
 <details open><summary>Характеристики</summary>
 <div class="spec">${spec.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>
@@ -55,7 +52,7 @@ ${kit?`<details><summary>Комплектация</summary><ol>${kit}</ol></deta
 </div>`;
  const big=document.getElementById("big"),ths=document.getElementById("ths");
  ths.onclick=e=>{const t=e.target.closest(".th");if(!t)return;big.src=t.dataset.s;ths.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",x===t))};
- document.getElementById("add").onclick=()=>{const n=+(localStorage.getItem("gm_cnt")||0)+1;localStorage.setItem("gm_cnt",n);GM.cnt()};
+ document.getElementById("add").onclick=()=>{GM.cart.add(p.id);GM.toast("Добавлено в заявку","request.html","Открыть")};
 });
 </script>
 </body>
