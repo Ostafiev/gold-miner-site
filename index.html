@@ -57,6 +57,17 @@ section{padding:80px 0}
 .fc{border:1.5px solid #000;border-radius:28px;padding:28px;background:#fff}
 .fc .big{display:inline-block;background:var(--gold);border:1.5px solid #000;border-radius:18px;padding:18px 26px;font-size:clamp(30px,3.4vw,48px);font-weight:900;margin-bottom:22px}
 .fc h3{margin-bottom:10px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.about .ph{border:1.5px solid #000;border-radius:32px;overflow:hidden;background:var(--gold);min-height:540px;display:grid;place-items:center}
+.about .ph img{width:100%;height:100%;object-fit:contain;padding:28px}
+.about .tx{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.about .tx h2{margin-top:6px}
+.about .tx p{font-size:18px;color:#333;max-width:580px}
+.about .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.about .nums div{border:1.5px solid #000;border-radius:20px;padding:18px;background:#fff}
+.about .nums b{display:block;font-size:clamp(20px,2.2vw,30px);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:6px}
+.about .nums span{font-size:13px;color:var(--muted)}
+.about .btn{align-self:flex-start}
 .faq{max-width:900px}
 .faq details{border:1.5px solid #000;border-radius:24px;padding:0 28px;margin-bottom:14px;background:#fff}
 .faq details[open]{background:#FFFBE0}
@@ -74,7 +85,7 @@ footer .logo img{height:180px;width:auto;max-width:100%}
 footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
 footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
 footer a.logo{display:inline-block;margin-bottom:0}
-@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg{grid-template-columns:1fr}.promo{padding:40px 24px}.hero{background-position:center}.hero::before{background:rgba(255,255,255,.82)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cats{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.cat,.cat.big{grid-row:auto;min-height:300px;padding:24px}.cat.big{min-height:380px}.faq details{padding:0 20px}.faq summary{font-size:15px}}
+@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg,.about{grid-template-columns:1fr}.promo{padding:40px 24px}.hero{background-position:center}.hero::before{background:rgba(255,255,255,.82)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cats{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.cat,.cat.big{grid-row:auto;min-height:300px;padding:24px}.cat.big{min-height:380px}.about .ph{min-height:340px}.about .nums{grid-template-columns:1fr}.faq details{padding:0 20px}.faq summary{font-size:15px}}
 </style>
 </head>
 <body>
@@ -112,6 +123,18 @@ footer a.logo{display:inline-block;margin-bottom:0}
 <div class="fc"><div class="big">AISI 304</div><h3>Пищевая сталь</h3><p class="muted">Нержавеющая сталь, авиационный анодированный алюминий и немецкий полиацеталь. Срок службы более 45 лет.</p></div>
 <div class="fc"><div class="big">2 кольца</div><h3>Полностью разборная</h3><p class="muted">Коннектор под шланг держится на двух уплотнительных кольцах. Принт и цвет не облезают от ударов и истирания.</p></div>
 <div class="fc"><div class="big">Урал</div><h3>Сделано на Урале</h3><p class="muted">Каждая шахта приходит в подарочной упаковке с фирменным мундштуком с гравировкой.</p></div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap about">
+<div class="ph"><img src="extra/s5.webp" alt="Gold Miner" loading="lazy"></div>
+<div class="tx">
+<div><span class="badge">О нас</span><h2>Gold Miner</h2></div>
+<!-- ТЕКСТ-ЗАГЛУШКА: заменить на реальный -->
+<p>Gold Miner — это шахты для кальяна, которые делают на Урале. У каждой линейки своя история: от смелого принта Freestyle до походного настроения Lil.</p>
+<p>Мы берём нержавеющую сталь AISI 304, авиационный анодированный алюминий и немецкий полиацеталь, чтобы шахта служила долго и не теряла вид.</p>
+<div class="nums"><div><b>Урал</b><span>место производства</span></div><div><b>3 линейки</b><span>Freestyle, Saint-P, Lil</span></div><div><b>12 мес.</b><span>гарантия на сталь</span></div></div>
+<a class="btn btn-gold" href="catalog.html">Смотреть каталог</a>
+</div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
