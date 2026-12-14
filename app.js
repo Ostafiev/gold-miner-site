@@ -41,7 +41,7 @@ const GM={
   const on=f=>(f===pg)?" on":"";
   h.innerHTML=`<div class="wrap hdr-in"><a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
 <div class="dnav" role="navigation"><ul>
-<li class="dd"><a href="catalog.html">Каталог<i class="chev"></i></a><div class="mega"><div class="wrap mg"><ul class="ml" id="ml"><li><a href="catalog.html">Все товары</a></li></ul><div class="mps" id="mps"></div></div></div></li>
+<li class="dd"><a href="catalog.html">Каталог<i class="chev"></i></a><div class="mega"><ul class="ml" id="ml"><li><a href="catalog.html">Все товары</a></li></ul><div class="mps" id="mps"></div></div></li>
 <li class="dd rel"><a href="index.html#about">Информация<i class="chev"></i></a><div class="sub"><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div></li>
 </ul></div>
 <div class="hdr-r"><a class="ic${on("favorites.html")}" href="favorites.html" aria-label="Избранное">${HEART}<span class="cnt" id="fcnt" data-n="0">0</span></a><a class="ic${on("request.html")}" href="request.html" aria-label="Заявка">${CARTI}<span class="cnt" id="cnt" data-n="0">0</span></a><button class="burger" type="button" aria-label="Меню" aria-expanded="false"></button></div></div>
@@ -49,6 +49,9 @@ const GM={
   const b=h.querySelector(".burger");
   b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};
   h.querySelector(".mpanel").onclick=e=>{if(e.target.closest("a")){h.classList.remove("open");b.setAttribute("aria-expanded","false")}};
+  const dd=h.querySelector(".dd"),mg=h.querySelector(".mega");
+  const setx=()=>mg.style.setProperty("--x",Math.round(dd.getBoundingClientRect().left)+"px");
+  dd.addEventListener("mouseenter",setx);dd.addEventListener("focusin",setx);setx();
   GM.cnt();GM.menu()},
  async menu(){
   const ml=document.getElementById("ml"),mps=document.getElementById("mps");if(!ml)return;
@@ -83,35 +86,36 @@ const GM={
 :focus-visible{outline:3px solid #FFD600;outline-offset:2px}
 .hdr-in{gap:24px}
 .dnav{display:flex;align-self:stretch;margin-right:auto;margin-left:16px}
-.dnav ul{display:flex;list-style:none;margin:0;padding:0;gap:4px}
-.dnav li.dd{display:flex;align-items:stretch}.dnav li.rel{position:relative}
-.dnav li>a{display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:700;text-decoration:none;color:#000}
-.dnav li.dd:hover>a,.dnav li.dd:focus-within>a{background:#FFD600}
+.dnav>ul{display:flex;list-style:none;margin:0;padding:0;gap:4px}
+.dnav>ul>li{display:flex;align-items:stretch}.dnav>ul>li.rel{position:relative}
+.dnav>ul>li>a{display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:700;text-decoration:none;color:#000}
+.dnav>ul>li:hover>a,.dnav>ul>li:focus-within>a{background:#e9e9e9}
 .chev{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);display:inline-block}
 .mega,.sub{display:none}
 .dd:hover>.mega,.dd:focus-within>.mega,.dd:hover>.sub,.dd:focus-within>.sub{display:block}
-.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1.5px solid #000;box-shadow:0 24px 40px rgba(0,0,0,.14)}
-.mg{display:grid;grid-template-columns:260px 1fr;min-height:440px}
-.ml{list-style:none;margin:0;padding:16px 0;border-right:1px solid #eee}
-.ml a{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-weight:600;text-decoration:none;color:#000}
-.ml li.on a,.ml a:hover{background:#f2f2f2}
-.ml a span{color:#999}
-.mps{position:relative}
-.mp{display:none;grid-template-columns:1fr 380px;height:100%}.mp.on{display:grid}
+.mega{position:absolute;left:0;right:0;top:100%;pointer-events:none}
+.mega>*{pointer-events:auto}
+.ml{position:absolute;top:0;left:var(--x,0px);width:300px;list-style:none;margin:0;padding:8px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.ml li{display:block}
+.ml a{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;font-size:17px;font-weight:500;text-decoration:none;color:#000}
+.ml li.on a,.ml a:hover{background:#e9e9e9}
+.ml a span{color:#999;font-size:20px}
+.mps{margin-left:calc(var(--x,0px) + 300px);background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.18);min-height:460px}
+.mp{display:none;min-height:460px}.mp.on{display:grid;grid-template-columns:1fr 36%}
 .mt{padding:28px 32px}
 .mk{font-size:13px;text-transform:uppercase;color:#777;margin:0}
-.mt h3{font-size:34px;margin:6px 0 24px;text-transform:uppercase;font-weight:800;line-height:1}
+.mt h3{font-size:32px;margin:6px 0 24px;text-transform:uppercase;font-weight:800;line-height:1}
 .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.mcards a{display:block;text-decoration:none;text-align:center;color:#000}
+.mcards a{display:block;text-decoration:none;text-align:center;color:#000;min-width:0}
 .mcards img{height:190px;width:100%;object-fit:contain;background:#f5f5f5;border-radius:16px}
-.mcards b{display:block;font-weight:600;margin-top:10px;font-size:15px}
+.mcards b{display:block;font-weight:500;margin-top:10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcards span{font-size:14px;color:#555}
 .mcards a:hover b{text-decoration:underline}
 .mph{background:#FFD600;display:grid;place-items:center;overflow:hidden}
 .mph img{width:100%;height:100%;object-fit:contain;padding:20px}
-.sub{position:absolute;left:0;top:100%;min-width:240px;background:#fff;border:1.5px solid #000;border-top:0;box-shadow:0 16px 30px rgba(0,0,0,.12);padding:8px 0}
-.sub a{display:block;padding:12px 20px;font-weight:600;text-decoration:none;color:#000}
-.sub a:hover{background:#f2f2f2}
+.sub{position:absolute;left:0;top:100%;min-width:240px;background:#fff;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:8px}
+.sub a{display:block;padding:13px 16px;font-size:17px;font-weight:500;text-decoration:none;color:#000}
+.sub a:hover{background:#e9e9e9}
 .hdr-r{display:flex;align-items:center;gap:4px}
 .ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#000;text-decoration:none}
 .ic:hover,.ic.on{background:#FFD600}
