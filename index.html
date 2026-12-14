@@ -25,7 +25,7 @@ h1{font-size:clamp(36px,6vw,84px)}h2{font-size:clamp(30px,4.2vw,56px)}h3{font-si
 .logo img{height:52px;width:auto;max-width:none}
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
 .cnt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:1.5px solid #000;font-size:12px;font-weight:800;margin-left:6px}
-.hero{position:relative;min-height:80vh;display:flex;align-items:center;border-bottom:1.5px solid #000;background:#fff url("img/hero.jpg") right center/cover no-repeat}
+.hero{position:relative;min-height:80vh;display:flex;align-items:center;border-bottom:1.5px solid #000;background:#fff url("extra/hero.webp") right center/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,.7) 60%,rgba(255,255,255,0) 100%)}
 .hero .wrap{position:relative;padding:80px 0}.hero h1{max-width:700px;margin:22px 0}.hero p{max-width:560px;font-size:20px;color:var(--muted)}
 .hero .row{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
@@ -34,8 +34,8 @@ section{padding:80px 0}
 .link{text-decoration:none;font-weight:500;border-bottom:1.5px solid #000;padding-bottom:2px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{text-decoration:none}
-.card .ph{aspect-ratio:3/4;border:1.5px solid #000;border-radius:24px;background:#fff;overflow:hidden;display:grid;place-items:center}
-.card .ph img{width:100%;height:100%;object-fit:contain}
+.card .ph{aspect-ratio:3/4;border:1.5px solid #000;border-radius:24px;background:#f5f5f5;overflow:hidden;display:grid;place-items:center}
+.card .ph img{width:100%;height:100%;object-fit:contain;padding:8px}
 .card .row{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-weight:800;text-transform:uppercase;font-size:20px}
 .card:hover .ph{background:#FFFBE0}
 .promo{background:var(--gold);border:1.5px solid #000;border-radius:36px;padding:70px 60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
@@ -51,13 +51,13 @@ footer .logo img{height:180px;width:auto;max-width:100%}
 footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
 footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
 footer a.logo{display:inline-block;margin-bottom:0}
-@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg{grid-template-columns:1fr}.promo{padding:40px 24px}.hero::before{background:rgba(255,255,255,.82)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}}
+@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.promo,.feat,.fg{grid-template-columns:1fr}.promo{padding:40px 24px}.hero{background-image:url("extra/heroM.webp")}.hero::before{background:rgba(255,255,255,.82)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}}
 </style>
 </head>
 <body>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
-<nav><a href="catalog.html">Каталог</a><a href="#builder">Конструктор</a><a href="#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt">0</span></a></nav>
+<nav><a href="catalog.html">Каталог</a><a href="#builder">Конструктор</a><a href="#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt" id="cnt">0</span></a></nav>
 </div></header>
 
 <main>
@@ -69,13 +69,8 @@ footer a.logo{display:inline-block;margin-bottom:0}
 </div></div>
 
 <section id="catalog"><div class="wrap">
-<div class="head"><h2>Каталог</h2><a class="link" href="catalog.html">Все модели (43)</a></div>
-<div class="grid4">
-<a class="card" href="product.html"><div class="ph"><img src="img/speed.jpg" alt="Speed"></div><div class="row"><span>Speed</span><span>5 200 ₽</span></div><p class="muted">Freestyle Color, шахта</p></a>
-<a class="card" href="product.html"><div class="ph"><img src="img/lava.jpg" alt="Lava"></div><div class="row"><span>Lava</span><span>5 400 ₽</span></div><p class="muted">Saint-P, шахта</p></a>
-<a class="card" href="product.html"><div class="ph"><img src="img/yellow.jpg" alt="Yellow"></div><div class="row"><span>Yellow</span><span>5 200 ₽</span></div><p class="muted">Lil-MONO, шахта</p></a>
-<a class="card" href="product.html"><div class="ph"><img src="img/black-and-yellow.jpg" alt="Black and Yellow"></div><div class="row"><span>Black and Yellow</span><span>6 200 ₽</span></div><p class="muted">Lil-DUO, шахта</p></a>
-</div></div></section>
+<div class="head"><h2>Каталог</h2><a class="link" id="all" href="catalog.html">Все модели</a></div>
+<div class="grid4" id="feat"></div></div></section>
 
 <section id="builder" style="padding-top:0"><div class="wrap"><div class="promo">
 <div><span class="badge" style="background:#000;color:var(--gold)">Акция</span><h2>Комплект в поход</h2></div>
@@ -95,5 +90,14 @@ footer a.logo{display:inline-block;margin-bottom:0}
 <div><h4>Покупателям</h4><a href="#">Получение и оплата</a><a href="#">Гарантия</a><a href="#">Уход за кальяном</a></div>
 <div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="#">Контакты</a></div>
 </div></footer>
+<script src="app.js"></script>
+<script>
+GM.cnt();
+GM.load().then(d=>{
+ const ids=["fsc-speed","sp-lava","lm-yellow","ld-black-and-yellow"];
+ document.getElementById("feat").innerHTML=ids.map(i=>d.products.find(p=>p.id===i)).filter(Boolean).map(GM.card).join("");
+ document.getElementById("all").textContent="Все модели ("+d.products.length+")";
+});
+</script>
 </body>
 </html>
