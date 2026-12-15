@@ -80,7 +80,8 @@ function attrs(p){
  MATS.forEach(([k,n])=>{if(m.includes(k)&&!mats.includes(n))mats.push(n)});
  const b=(sp["Продувка"]||"").toLowerCase();
  const blow=b.startsWith("асимм")?"Асимметричная":b.startsWith("вертик")?"Вертикальная":"";
- let col="";if(p.color){const c=p.color.split(" с ")[0];col=c.includes("-")?"Двухцветный":c}
+ const pc=p.color||(p.line==="fsb"?"Чёрный":"");
+ let col="";if(pc){const c=pc.split(" с ")[0];col=c.includes("-")?"Двухцветный":c}
  return{mats,blow,col}}
 function ok(p,skip){
  const a=p._a;
