@@ -11,44 +11,23 @@
 body{margin:0;background:#fff;color:#000;font:400 16px/1.55 var(--font)}
 img{max-width:100%;display:block}a{color:inherit}p{margin:0}
 .wrap{width:min(1320px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-weight:800;text-transform:uppercase;line-height:1;margin:0}
-h1{font-size:clamp(36px,6vw,84px)}h2{font-size:clamp(28px,4vw,52px)}h3{font-size:20px}
+h1,h2{font-weight:800;text-transform:uppercase;line-height:1;margin:0}
+h1{font-size:clamp(36px,6vw,84px)}h2{font-size:clamp(28px,4vw,52px)}
 .muted{color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;border-radius:999px;border:1.5px solid #000;text-decoration:none;font-weight:700;font-size:16px;transition:.2s}
-.btn-gold{background:var(--gold)}.btn-gold:hover{background:var(--gold-hover)}
-.btn-ghost{background:#fff}.btn-ghost:hover{background:#000;color:#fff}
 .badge{display:inline-block;background:var(--gold);border:1.5px solid #000;border-radius:999px;padding:6px 18px;font-weight:700;font-size:14px}
 .hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1.5px solid #000}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;height:80px}
 .logo{display:block;text-decoration:none;line-height:0}
 .logo img{height:52px;width:auto;max-width:none}
 .cnt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:1.5px solid #000;font-size:12px;font-weight:800}
-section{padding:80px 0}
-.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch;padding-top:64px}
-.intro>*{min-width:0}
-.intro .tx{display:flex;flex-direction:column;justify-content:center;gap:24px}
-.intro .tx p{font-size:20px;color:#333;max-width:640px}
-.intro .ph{border:1.5px solid #000;border-radius:32px;overflow:hidden;background:var(--gold);min-height:480px;display:grid;place-items:center}
+main{padding:64px 0 80px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.intro .tx{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.intro .tx p{font-size:19px;color:#333;max-width:620px}
+.intro .ph{border:1.5px solid #000;border-radius:32px;overflow:hidden;background:var(--gold);aspect-ratio:1/1;max-height:560px;width:100%;display:grid;place-items:center}
 .intro .ph img{width:100%;height:100%;object-fit:contain;padding:28px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.nums div{border:1.5px solid #000;border-radius:24px;padding:24px}
-.nums b{display:block;font-size:clamp(26px,3vw,44px);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:10px;overflow-wrap:anywhere}
-.nums span{display:block;font-size:14px;color:var(--muted)}
-.head{margin-bottom:36px}
-.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.line{display:flex;flex-direction:column;gap:14px;border:1.5px solid #000;border-radius:28px;padding:28px;text-decoration:none;background:#f5f5f5;transition:.2s}
-.line:hover{background:#FFFBE0}
-.line h3{font-size:clamp(26px,2.6vw,36px)}
-.line p{color:#333}
-.line .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700}
-.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.mat{border:1.5px solid #000;border-radius:28px;padding:28px}
-.mat .big{display:inline-block;background:var(--gold);border:1.5px solid #000;border-radius:18px;padding:14px 22px;font-size:clamp(22px,2.4vw,32px);font-weight:900;text-transform:uppercase;margin-bottom:18px}
-.mat h3{margin-bottom:10px}
-.cta{border:1.5px solid #000;border-radius:32px;background:var(--gold);padding:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
-.cta h2{max-width:640px}
-.cta .row{display:flex;gap:14px;flex-wrap:wrap}
-.cta .btn-ghost:hover{background:#000;color:#fff}
+.sec{margin-top:80px}
+.head{margin-bottom:32px}
 .req{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .req div{border:1.5px solid #000;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:6px}
 .req b{font-size:14px;text-transform:uppercase}
@@ -60,61 +39,32 @@ footer .logo img{height:180px;width:auto;max-width:100%}
 footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
 footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
 footer a.logo{display:inline-block;margin-bottom:0}
-@media(max-width:900px){.intro,.lines,.mats,.req,.fg{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}section{padding:48px 0}.intro{padding-top:32px}.intro .ph{min-height:320px}.intro .tx p{font-size:17px}.cta{padding:28px}.cta .btn{width:100%}.cta .row{width:100%}}
+@media(max-width:900px){.intro,.req,.fg{grid-template-columns:1fr}.intro{gap:28px}.intro .ph{aspect-ratio:4/3;order:-1}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}main{padding:32px 0 48px}.sec{margin-top:48px}.intro .tx p{font-size:17px}}
 </style>
 </head>
 <body>
 <header class="hdr"></header>
-<main>
+<main><div class="wrap">
 
-<section class="intro" style="padding-bottom:0"><div class="wrap intro" style="padding:0">
+<div class="intro">
 <div class="tx">
-<div><span class="badge">О компании</span></div>
+<span class="badge">О компании</span>
 <h1>Gold Miner</h1>
 <!-- ТЕКСТ-ЗАГЛУШКА: заменить на реальный -->
 <p>Gold Miner — это шахты для кальяна, которые делают на Урале. У каждой линейки своя история: от смелого принта Freestyle до походного настроения Lil.</p>
 <p>Мы берём нержавеющую сталь AISI 304, авиационный анодированный алюминий и немецкий полиацеталь, чтобы шахта служила долго и не теряла вид.</p>
 </div>
 <div class="ph"><img src="extra/about.webp.png" alt="Gold Miner"></div>
-</div></section>
+</div>
 
-<section><div class="wrap nums">
-<div><b>Урал</b><span>место производства</span></div>
-<div><b>3 линейки</b><span>Freestyle, Saint-P, Lil</span></div>
-<div><b>45+ лет</b><span>срок службы материалов</span></div>
-<div><b>12 мес.</b><span>гарантия на сталь и полиацеталь</span></div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-<div class="head"><h2>Наши линейки</h2></div>
-<div class="lines">
-<a class="line" href="catalog.html?g=Freestyle"><h3>Freestyle</h3><p>Асимметричная продувка и смелый принт.</p><span class="go">Смотреть модели →</span></a>
-<a class="line" href="catalog.html?g=Saint-P"><h3>Saint-P</h3><p>Ясень и мифология Петербурга.</p><span class="go">Смотреть модели →</span></a>
-<a class="line" href="catalog.html?g=Lil"><h3>Lil</h3><p>Компактная шахта для походов и поездок.</p><span class="go">Смотреть модели →</span></a>
-</div></div></section>
-
-<section style="padding-top:0"><div class="wrap">
-<div class="head"><h2>из чего мы делаем</h2></div>
-<div class="mats">
-<div class="mat"><div class="big">AISI 304</div><h3>Пищевая сталь</h3><p class="muted">Нержавеющая сталь, авиационный анодированный алюминий и немецкий полиацеталь. Срок службы более 45 лет.</p></div>
-<div class="mat"><div class="big">2 кольца</div><h3>Полностью разборная</h3><p class="muted">Коннектор под шланг держится на двух уплотнительных кольцах. Принт и цвет не облезают от ударов и истирания.</p></div>
-<div class="mat"><div class="big">Урал</div><h3>Сделано на Урале</h3><p class="muted">Каждая шахта приходит в подарочной упаковке с фирменным мундштуком с гравировкой.</p></div>
-</div></div></section>
-
-<section style="padding-top:0"><div class="wrap">
-<div class="cta">
-<h2>Выбрать шахту или стать партнёром</h2>
-<div class="row"><a class="btn btn-ghost" href="catalog.html">Каталог</a><a class="btn btn-ghost" href="wholesale.html">Оптовикам</a></div>
-</div></div></section>
-
-<section style="padding-top:0"><div class="wrap">
+<div class="sec">
 <div class="head"><h2>Контакты и реквизиты</h2></div>
 <div class="req">
 <div><b>Связаться</b><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="https://taplink.cc/goldminer" target="_blank" rel="noopener">Соцсети</a></div>
 <div><b>Реквизиты</b><span>ИП Пронин А.В.</span><span class="muted">ИНН 667804015854 · ОГРНИП 319665800184056</span><span class="muted">623704, Свердловская обл., г. Берёзовский, ул. Декабристов, д. 2а</span></div>
-</div></div></section>
+</div></div>
 
-</main>
+</div></main>
 <footer></footer>
 <script src="app.js"></script>
 </body>
