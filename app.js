@@ -42,11 +42,11 @@ const GM={
   h.innerHTML=`<div class="wrap hdr-in"><a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
 <div class="dnav" role="navigation"><ul>
 <li class="dd"><a href="catalog.html">Каталог<i class="chev"></i></a><div class="mega"><ul class="ml" id="ml"><li><a href="catalog.html">Все товары</a></li></ul><div class="mps" id="mps"></div></div></li>
-<li class="${pg==="stories.html"?"cur":""}"><a href="stories.html">Истории</a></li>
 <li class="dd rel"><a href="index.html#about">Информация<i class="chev"></i></a><div class="sub"><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div></li>
+<li class="${pg==="stories.html"?"cur":""}"><a href="stories.html">Истории</a></li>
 </ul></div>
 <div class="hdr-r"><a class="ic${on("favorites.html")}" href="favorites.html" aria-label="Избранное">${HEART}<span class="cnt" id="fcnt" data-n="0">0</span></a><a class="ic${on("request.html")}" href="request.html" aria-label="Корзина">${CARTI}<span class="cnt" id="cnt" data-n="0">0</span></a><button class="burger" type="button" aria-label="Меню" aria-expanded="false"></button></div></div>
-<div class="mpanel"><a href="catalog.html">Каталог</a><a href="stories.html">Истории</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div>`;
+<div class="mpanel"><a href="catalog.html">Каталог</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a><a href="stories.html">Истории</a></div>`;
   const b=h.querySelector(".burger");
   b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};
   h.querySelector(".mpanel").onclick=e=>{if(e.target.closest("a")){h.classList.remove("open");b.setAttribute("aria-expanded","false")}};
