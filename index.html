@@ -17,6 +17,7 @@ h1{font-size:clamp(36px,6vw,84px)}h2{font-size:clamp(30px,4.2vw,56px)}h3{font-si
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;border:1.5px solid #000;text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
 .btn-gold{background:var(--gold);color:#000}.btn-gold:hover{background:var(--gold-hover)}
 .btn-ghost{background:#fff;color:#000}.btn-ghost:hover{background:#000;color:#fff}
+.btn-soft{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.25);color:#000;font-weight:600}.btn-soft:hover{border-color:#000;background:#fff}
 .badge{display:inline-block;background:var(--gold);color:#000;border:1.5px solid #000;border-radius:999px;padding:6px 18px;font-weight:700;font-size:14px}
 .hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1.5px solid #000}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;height:80px}
@@ -25,9 +26,9 @@ h1{font-size:clamp(36px,6vw,84px)}h2{font-size:clamp(30px,4.2vw,56px)}h3{font-si
 nav{display:flex;gap:28px;align-items:center}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
 .cnt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:1.5px solid #000;font-size:12px;font-weight:800;margin-left:6px}
 .hero{position:relative;min-height:80vh;display:flex;align-items:center;border-bottom:1.5px solid #000;background:#fff url("extra/hero-m.png") right center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,.7) 60%,rgba(255,255,255,0) 100%)}
-.hero .wrap{position:relative;padding:80px 0}.hero h1{max-width:700px;margin:22px 0}.hero p{max-width:560px;font-size:20px;color:var(--muted)}
-.hero .row{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 30%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 52%)}
+.hero .wrap{position:relative;padding:80px 0}.hero h1{max-width:700px;margin:0 0 24px}.hero p{max-width:480px;font-size:20px;color:#333}
+.hero .row{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
 section{padding:80px 0}
 .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
 .link{text-decoration:none;font-weight:500;border-bottom:1.5px solid #000;padding-bottom:2px}
@@ -82,7 +83,7 @@ footer .logo img{height:180px;width:auto;max-width:100%}
 footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
 footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
 footer a.logo{display:inline-block;margin-bottom:0}
-@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.feat,.fg,.about{grid-template-columns:1fr}.hero{background-position:center top}.hero::before{background:rgba(255,255,255,.6)}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cats{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.cat,.cat.big{grid-row:auto;min-height:300px;padding:24px}.cat.big{min-height:380px}.about .ph{min-height:340px}.about .nums{grid-template-columns:1fr}.faq details{padding:0 20px}.faq summary{font-size:15px}}
+@media(max-width:900px){nav a:not(.cart){display:none}.grid4{grid-template-columns:repeat(2,1fr)}.feat,.fg,.about{grid-template-columns:1fr}.hero{display:block;min-height:0;background:#fff}.hero::before{position:static;display:block;inset:auto;height:68vw;min-height:280px;max-height:460px;background:url("extra/hero-m.png") center 25%/cover no-repeat;border-bottom:1.5px solid #000}.hero .wrap{padding:32px 0 44px}.hero h1{font-size:clamp(34px,10vw,52px)}.hero p{font-size:17px}.hero .row{margin-top:26px}.hero .btn{flex:1 1 100%}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cats{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.cat,.cat.big{grid-row:auto;min-height:300px;padding:24px}.cat.big{min-height:380px}.about .ph{min-height:340px}.about .nums{grid-template-columns:1fr}.faq details{padding:0 20px}.faq summary{font-size:15px}}
 </style>
 </head>
 <body>
@@ -90,10 +91,9 @@ footer a.logo{display:inline-block;margin-bottom:0}
 
 <main>
 <div class="hero"><div class="wrap">
-<span class="badge">hookah &amp; stories</span>
-<h1>Кальян со своей историей</h1>
-<p>Шахты Freestyle, Saint-P и Lil: минимализм, современный дизайн и надёжность. Сделано на Урале.</p>
-<div class="row"><a class="btn btn-gold" href="catalog.html">Смотреть каталог</a></div>
+<h1>Кальян<br>со своей<br>историей</h1>
+<p>Шахты Freestyle, Saint-P и Lil.<br>Сделано на Урале.</p>
+<div class="row"><a class="btn btn-gold" href="catalog.html">Смотреть каталог</a><a class="btn btn-soft" href="#catalog">Коллекция</a></div>
 </div></div>
 
 <section id="catalog"><div class="wrap">
