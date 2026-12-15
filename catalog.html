@@ -7,41 +7,149 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="shop.css">
+<style>
+.cl{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start;padding-bottom:80px}
+.flt{position:sticky;top:100px;max-height:calc(100vh - 120px);overflow:auto;padding-right:6px}
+.flt h2{font-size:28px;font-weight:800;margin:0 0 24px;text-transform:none}
+.fp{padding:0 0 26px;border-bottom:1px solid #e3e3e3}
+.fp h3{font-size:17px;margin:0 0 16px;text-transform:none;font-weight:700}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pr label{font-size:14px;color:#555;display:block}
+.pr input{width:100%;height:50px;border:1px solid #cfcfcf;padding:0 14px;font:inherit;font-size:17px;margin-top:6px;border-radius:0;background:#fff;color:#000}
+.rg{position:relative;height:30px;margin:24px 13px 0;--a:0%;--b:100%}
+.rg::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ddd var(--a),#000 var(--a),#000 var(--b),#ddd var(--b))}
+.rg input{position:absolute;left:-13px;top:0;width:calc(100% + 26px);height:30px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.rg input::-webkit-slider-runnable-track{background:none;height:30px}
+.rg input::-moz-range-track{background:none;height:30px}
+.rg input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:2px;border-radius:50%;background:#fff;border:2px solid #000;cursor:pointer}
+.rg input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #000;cursor:pointer}
+.fs{border-bottom:1px solid #e3e3e3}
+.fs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:700;font-size:17px}
+.fs summary::-webkit-details-marker{display:none}
+.fs summary::after{content:"+";font-size:26px;font-weight:300;line-height:1}
+.fs[open] summary::after{content:"−"}
+.fs .os{padding:0 0 14px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;padding:10px 0;cursor:pointer;font-size:16px}
+.opt input{position:absolute;opacity:0;width:26px;height:26px;margin:0}
+.opt i{width:26px;height:26px;border:1.5px solid #9a9a9a;border-radius:5px;flex:none;display:grid;place-items:center;background:#fff}
+.opt input:checked+i{background:#FFD600;border-color:#000}
+.opt input:checked+i::after{content:"✓";font-size:16px;font-weight:800;line-height:1;font-style:normal}
+.opt input:focus-visible+i{outline:3px solid #FFD600;outline-offset:2px}
+.opt span{flex:1}
+.opt em{font-style:normal;color:#777;font-size:15px}
+.opt.z{opacity:.35;pointer-events:none}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.tb b{font-size:16px}
+.fbtn{display:none;align-items:center;min-height:44px;padding:0 22px;border:1.5px solid #000;border-radius:999px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.ac:empty{display:none}
+.ac button{border:1.5px solid #000;background:#FFD600;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.ac button.rs{background:#fff;border-color:#bbb;color:#555}
+.cl .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.empty{padding:40px 0;color:#555}
+.empty button{margin-top:14px;border:1.5px solid #000;background:#FFD600;border-radius:999px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:1100px){.cl .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.cl{grid-template-columns:1fr;gap:0}.flt{display:none;position:static;max-height:none;overflow:visible;margin-bottom:24px;padding:0}.flt.open{display:block}.fbtn{display:inline-flex}}
+</style>
 </head>
 <body>
-<header class="hdr"><div class="wrap hdr-in">
-<a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
-<nav><a class="on" href="catalog.html">Каталог</a><a href="index.html#builder">Конструктор</a><a href="index.html#info">Информация</a><a class="cart" href="#">Заявка<span class="cnt" id="cnt">0</span></a></nav>
-</div></header>
+<header class="hdr"></header>
 <main class="wrap">
 <h1 class="page-h">Каталог</h1>
-<div class="bar">
-<div class="chips" id="chips"></div>
-<label class="sort">Сортировка <select id="sort"><option value="line">По линейкам</option><option value="asc">Дешёвые</option><option value="desc">Дорогие</option></select></label>
-</div>
+<div class="cl">
+<aside class="flt" id="flt"></aside>
+<div class="res">
+<div class="tb"><button class="fbtn" id="fbtn" type="button">Фильтры</button><b id="cn"></b>
+<label class="sort">Сортировка <select id="sort"><option value="line">По линейкам</option><option value="asc">Дешёвые</option><option value="desc">Дорогие</option></select></label></div>
+<div class="ac" id="ac"></div>
 <div id="lines"></div>
+</div>
+</div>
 </main>
 <footer></footer>
 <script src="app.js"></script>
 <script>
-let D,F=new URLSearchParams(location.search).get("g")||"all",S="line";
-const chips=document.getElementById("chips"),root=document.getElementById("lines");
+let D,S="line",PMIN=0,PMAX=0;
+const ST={g:new Set(),mat:new Set(),blow:new Set(),col:new Set(),min:0,max:0};
+const root=document.getElementById("lines"),flt=document.getElementById("flt"),ac=document.getElementById("ac");
+const MATS=[["сталь","Нержавеющая сталь"],["алюмин","Алюминий"],["ясен","Дерево"],["дерев","Дерево"],["полиацетал","Полиацеталь"],["ткан","Ткань"],["стекл","Стекло"]];
+const SEC=[["g","Линейка",p=>[p.group],true],["mat","Материал",p=>p._a.mats,true],["blow","Продувка",p=>[p._a.blow],false],["col","Цвет",p=>[p._a.col],false]];
+function attrs(p){
+ const sp=Object.fromEntries(p.spec||[]);
+ const m=(sp["Материалы"]||sp["Материал"]||"").toLowerCase(),mats=[];
+ MATS.forEach(([k,n])=>{if(m.includes(k)&&!mats.includes(n))mats.push(n)});
+ const b=(sp["Продувка"]||"").toLowerCase();
+ const blow=b.startsWith("асимм")?"Асимметричная":b.startsWith("вертик")?"Вертикальная":"";
+ let col="";if(p.color){const c=p.color.split(" с ")[0];col=c.includes("-")?"Двухцветный":c}
+ return{mats,blow,col}}
+function ok(p,skip){
+ const a=p._a;
+ if(skip!=="g"&&ST.g.size&&!ST.g.has(p.group))return false;
+ if(skip!=="mat"&&ST.mat.size&&!a.mats.some(m=>ST.mat.has(m)))return false;
+ if(skip!=="blow"&&ST.blow.size&&!ST.blow.has(a.blow))return false;
+ if(skip!=="col"&&ST.col.size&&!ST.col.has(a.col))return false;
+ return p.price>=ST.min&&p.price<=ST.max}
+function buildFilters(){
+ let h='<h2>Фильтры</h2><div class="fp"><h3>Цена, ₽</h3><div class="pr"><label>От<input id="pmin" type="number" inputmode="numeric"></label><label>До<input id="pmax" type="number" inputmode="numeric"></label></div><div class="rg" id="rg"><input type="range" id="rmin" step="50" aria-label="Цена от"><input type="range" id="rmax" step="50" aria-label="Цена до"></div></div>';
+ SEC.forEach(([k,t,fn,open])=>{
+  const vals=[...new Set(D.products.flatMap(fn).filter(Boolean))];
+  if(!vals.length)return;
+  h+=`<details class="fs"${open?" open":""}><summary>${t}</summary><div class="os">${vals.map(v=>`<label class="opt"><input type="checkbox" data-k="${k}" data-v="${v}"><i></i><span>${v}</span><em></em></label>`).join("")}</div></details>`});
+ flt.innerHTML=h;
+ const pr=D.products.map(p=>p.price);
+ PMIN=Math.floor(Math.min(...pr)/50)*50;PMAX=Math.ceil(Math.max(...pr)/50)*50;
+ ST.min=PMIN;ST.max=PMAX;
+ ["rmin","rmax"].forEach(i=>{const e=document.getElementById(i);e.min=PMIN;e.max=PMAX});
+ const rmin=document.getElementById("rmin"),rmax=document.getElementById("rmax"),pmin=document.getElementById("pmin"),pmax=document.getElementById("pmax");
+ rmin.oninput=()=>{ST.min=Math.min(+rmin.value,ST.max);update()};
+ rmax.oninput=()=>{ST.max=Math.max(+rmax.value,ST.min);update()};
+ pmin.onchange=()=>{ST.min=Math.max(PMIN,Math.min(+pmin.value||PMIN,ST.max));update()};
+ pmax.onchange=()=>{ST.max=Math.min(PMAX,Math.max(+pmax.value||PMAX,ST.min));update()};
+ flt.addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(!c)return;const s=ST[c.dataset.k];c.checked?s.add(c.dataset.v):s.delete(c.dataset.v);update()})}
+function paint(){
+ const rg=document.getElementById("rg"),span=PMAX-PMIN||1;
+ rg.style.setProperty("--a",(ST.min-PMIN)/span*100+"%");rg.style.setProperty("--b",(ST.max-PMIN)/span*100+"%");
+ const rmin=document.getElementById("rmin"),rmax=document.getElementById("rmax");
+ rmin.value=ST.min;rmax.value=ST.max;rmin.style.zIndex=ST.min>PMIN+span/2?3:2;rmax.style.zIndex=2;
+ document.getElementById("pmin").value=ST.min;document.getElementById("pmax").value=ST.max}
+function counts(){
+ flt.querySelectorAll("input[data-k]").forEach(c=>{
+  const k=c.dataset.k,v=c.dataset.v,fn=SEC.find(s=>s[0]===k)[2];
+  const n=D.products.filter(p=>ok(p,k)&&fn(p).includes(v)).length;
+  c.parentNode.querySelector("em").textContent=n;
+  c.parentNode.classList.toggle("z",n===0&&!c.checked)})}
+function chipsRender(){
+ let h="";
+ SEC.forEach(([k])=>ST[k].forEach(v=>{h+=`<button type="button" data-k="${k}" data-v="${v}">${v} ×</button>`}));
+ if(ST.min>PMIN||ST.max<PMAX)h+=`<button type="button" data-k="price">Цена: ${ST.min}–${ST.max} ₽ ×</button>`;
+ if(h)h+='<button type="button" class="rs" data-k="all">Сбросить всё</button>';
+ ac.innerHTML=h}
+function resetAll(){SEC.forEach(([k])=>ST[k].clear());ST.min=PMIN;ST.max=PMAX;flt.querySelectorAll("input[data-k]").forEach(c=>c.checked=false);update()}
+ac.onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const k=b.dataset.k;
+ if(k==="all")return resetAll();
+ if(k==="price"){ST.min=PMIN;ST.max=PMAX}
+ else{ST[k].delete(b.dataset.v);const c=flt.querySelector(`input[data-k="${k}"][data-v="${b.dataset.v}"]`);if(c)c.checked=false}
+ update()};
 function render(){
- let a=D.products.filter(x=>F==="all"||x.group===F);
+ const a=D.products.filter(p=>ok(p));
+ document.getElementById("cn").textContent="Найдено: "+a.length;
  root.innerHTML="";
- if(!a.length){root.innerHTML='<p class="muted line">В этой категории пока пусто.</p>';return}
+ if(!a.length){root.innerHTML='<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.<br><button type="button" id="rs">Сбросить фильтры</button></div>';document.getElementById("rs").onclick=resetAll;return}
  if(S!=="line"){a.sort((x,y)=>S==="asc"?x.price-y.price:y.price-x.price);root.innerHTML='<div class="line"><div class="grid">'+a.map(GM.card).join("")+"</div></div>";return}
  [...new Set(a.map(x=>x.lineName))].forEach(l=>{const g=a.filter(x=>x.lineName===l);
-  root.insertAdjacentHTML("beforeend",`<section class="line"><div class="line-h"><h2>${l}</h2><span>${GM.fmt(g[0].price)}</span></div><div class="grid">${g.map(GM.card).join("")}</div></section>`)})
-}
+  root.insertAdjacentHTML("beforeend",`<section class="line"><div class="line-h"><h2>${l}</h2><span>${GM.fmt(g[0].price)}</span></div><div class="grid">${g.map(GM.card).join("")}</div></section>`)})}
+function update(){paint();counts();chipsRender();render()}
 GM.cnt();
 GM.load().then(d=>{D=d;
- const groups=[...new Set(d.products.map(p=>p.group))];
- if(F!=="all"&&!groups.includes(F))F="all";
- chips.innerHTML=`<button class="chip${F==="all"?" on":""}" data-f="all">Все</button>`+groups.map(g=>`<button class="chip${g===F?" on":""}" data-f="${g}">${g}</button>`).join("");
- render()});
-chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;F=b.dataset.f;chips.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));render()};
+ D.products.forEach(p=>{p._a=attrs(p)});
+ buildFilters();
+ const g=new URLSearchParams(location.search).get("g");
+ if(g&&D.products.some(p=>p.group===g)){ST.g.add(g);const c=flt.querySelector(`input[data-k="g"][data-v="${g}"]`);if(c)c.checked=true}
+ update()});
 document.getElementById("sort").onchange=e=>{S=e.target.value;render()};
+document.getElementById("fbtn").onclick=()=>flt.classList.toggle("open");
 </script>
 </body>
 </html>
