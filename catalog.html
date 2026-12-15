@@ -144,7 +144,7 @@ function render(){
  if(!a.length){root.innerHTML='<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.<br><button type="button" id="rs">Сбросить фильтры</button></div>';document.getElementById("rs").onclick=resetAll;return}
  if(S!=="line"){a.sort((x,y)=>S==="asc"?x.price-y.price:y.price-x.price);root.innerHTML='<div class="line"><div class="grid">'+a.map(GM.card).join("")+"</div></div>";return}
  [...new Set(a.map(x=>x.lineName))].forEach(l=>{const g=a.filter(x=>x.lineName===l);
-  root.insertAdjacentHTML("beforeend",`<section class="line"><div class="line-h"><h2>${l}</h2><span>${GM.fmt(g[0].price)}</span></div><div class="grid">${g.map(GM.card).join("")}</div></section>`)})}
+  root.insertAdjacentHTML("beforeend",`<section class="line"><div class="line-h"><h2>${l}</h2></div><div class="grid">${g.map(GM.card).join("")}</div></section>`)})}
 function update(){paint();counts();chipsRender();render()}
 GM.cnt();
 GM.load().then(d=>{D=d;
