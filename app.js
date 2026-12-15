@@ -44,7 +44,7 @@ const GM={
 <li class="dd"><a href="catalog.html">Каталог<i class="chev"></i></a><div class="mega"><ul class="ml" id="ml"><li><a href="catalog.html">Все товары</a></li></ul><div class="mps" id="mps"></div></div></li>
 <li class="dd rel"><a href="index.html#about">Информация<i class="chev"></i></a><div class="sub"><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div></li>
 </ul></div>
-<div class="hdr-r"><a class="ic${on("favorites.html")}" href="favorites.html" aria-label="Избранное">${HEART}<span class="cnt" id="fcnt" data-n="0">0</span></a><a class="ic${on("request.html")}" href="request.html" aria-label="Заявка">${CARTI}<span class="cnt" id="cnt" data-n="0">0</span></a><button class="burger" type="button" aria-label="Меню" aria-expanded="false"></button></div></div>
+<div class="hdr-r"><a class="ic${on("favorites.html")}" href="favorites.html" aria-label="Избранное">${HEART}<span class="cnt" id="fcnt" data-n="0">0</span></a><a class="ic${on("request.html")}" href="request.html" aria-label="Корзина">${CARTI}<span class="cnt" id="cnt" data-n="0">0</span></a><button class="burger" type="button" aria-label="Меню" aria-expanded="false"></button></div></div>
 <div class="mpanel"><a href="catalog.html">Каталог</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div>`;
   const b=h.querySelector(".burger");
   b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};
@@ -75,7 +75,7 @@ const GM={
   f.innerHTML=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gmblk" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.2" intercept="-0.2"/><feFuncG type="linear" slope="1.2" intercept="-0.2"/><feFuncB type="linear" slope="1.2" intercept="-0.2"/></feComponentTransfer></filter></svg>
 <div class="wrap fg">
 <div><a class="logo" href="index.html"><img style="filter:url(#gmblk)" src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
-<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="catalog.html">Конструктор</a><a href="request.html">Заявка</a><a href="favorites.html">Избранное</a></div>
+<div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="catalog.html">Конструктор</a><a href="request.html">Корзина</a><a href="favorites.html">Избранное</a></div>
 <div><h4>Покупателям</h4><a href="index.html#faq">Вопросы и ответы</a><a href="warranty.html">Гарантия</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a></div>
 <div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="https://taplink.cc/goldminer" target="_blank" rel="noopener">Соцсети</a></div>
 </div>
