@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Истории — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFD600;--gold-hover:#FFE14D;--muted:#555;--font:"Montserrat","Segoe UI",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:400 16px/1.55 var(--font)}
+img{max-width:100%;display:block}a{color:inherit}p{margin:0}
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+h1{font-weight:800;text-transform:uppercase;line-height:1.02;margin:0;font-size:clamp(34px,5.4vw,72px)}
+.hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1.5px solid #000}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:block;text-decoration:none;line-height:0}
+.logo img{height:52px;width:auto;max-width:none}
+.cnt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);border:1.5px solid #000;font-size:12px;font-weight:800}
+main{padding:80px 0 100px;min-height:60vh;display:flex;align-items:center}
+.sub{width:min(760px,100%);margin-inline:auto;border:1.5px solid #000;border-radius:36px;background:var(--gold);padding:56px 48px;display:flex;flex-direction:column;gap:28px}
+.sub form{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.sub input[type=tel]{flex:1 1 260px;min-width:0;height:60px;border:1.5px solid #000;border-radius:999px;padding:0 26px;font:inherit;font-size:18px;background:#fff;color:#000}
+.sub input[type=tel]:focus-visible{outline:3px solid #000;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 36px;border-radius:999px;border:1.5px solid #000;background:#000;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff;color:#000}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#222;cursor:pointer}
+.chk input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:#000}
+.ok{font-weight:700;font-size:18px}
+.hint{font-size:14px;color:#333}
+footer{background:#000;color:#fff;border-top:1.5px solid #000;padding:60px 0}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;align-items:start}
+footer .logo{display:inline-block}
+footer .logo img{height:180px;width:auto;max-width:100%}
+footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
+footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
+footer a.logo{display:inline-block;margin-bottom:0}
+@media(max-width:900px){.fg{grid-template-columns:1fr}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}main{padding:40px 0 60px}.sub{padding:32px 22px;border-radius:28px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="hdr"></header>
+<main><div class="wrap" style="width:min(1320px,100% - 40px)"><div class="sub">
+<h1>Подпишитесь, чтобы получать истории</h1>
+<form id="sf" novalidate>
+<div class="row"><input type="tel" id="ph" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" aria-label="Номер телефона" required><button class="btn" type="submit">Подписаться</button></div>
+<label class="chk"><input type="checkbox" id="cs" required><span>Согласен на обработку персональных данных для отправки историй</span></label>
+<p class="hint" id="er" hidden>Введите номер телефона и подтвердите согласие.</p>
+</form>
+<p class="ok" id="ok" hidden>Спасибо! Мы добавим вас в рассылку.</p>
+</div></div></main>
+<footer></footer>
+<script src="app.js"></script>
+<script>
+GM.cnt();
+const f=document.getElementById("sf"),ph=document.getElementById("ph"),cs=document.getElementById("cs"),er=document.getElementById("er");
+f.onsubmit=e=>{
+ e.preventDefault();
+ const d=ph.value.replace(/\D/g,"");
+ if(d.length<10||!cs.checked){er.hidden=false;return}
+ er.hidden=true;
+ location.href="mailto:gmhookah@yandex.ru?subject="+encodeURIComponent("Подписка на истории")+"&body="+encodeURIComponent("Прошу добавить меня в рассылку историй.\nТелефон: "+ph.value);
+ f.hidden=true;document.getElementById("ok").hidden=false};
+</script>
+</body>
+</html>

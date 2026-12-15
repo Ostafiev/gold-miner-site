@@ -42,10 +42,11 @@ const GM={
   h.innerHTML=`<div class="wrap hdr-in"><a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
 <div class="dnav" role="navigation"><ul>
 <li class="dd"><a href="catalog.html">Каталог<i class="chev"></i></a><div class="mega"><ul class="ml" id="ml"><li><a href="catalog.html">Все товары</a></li></ul><div class="mps" id="mps"></div></div></li>
+<li class="${pg==="stories.html"?"cur":""}"><a href="stories.html">Истории</a></li>
 <li class="dd rel"><a href="index.html#about">Информация<i class="chev"></i></a><div class="sub"><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div></li>
 </ul></div>
 <div class="hdr-r"><a class="ic${on("favorites.html")}" href="favorites.html" aria-label="Избранное">${HEART}<span class="cnt" id="fcnt" data-n="0">0</span></a><a class="ic${on("request.html")}" href="request.html" aria-label="Корзина">${CARTI}<span class="cnt" id="cnt" data-n="0">0</span></a><button class="burger" type="button" aria-label="Меню" aria-expanded="false"></button></div></div>
-<div class="mpanel"><a href="catalog.html">Каталог</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div>`;
+<div class="mpanel"><a href="catalog.html">Каталог</a><a href="stories.html">Истории</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div>`;
   const b=h.querySelector(".burger");
   b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};
   h.querySelector(".mpanel").onclick=e=>{if(e.target.closest("a")){h.classList.remove("open");b.setAttribute("aria-expanded","false")}};
@@ -89,7 +90,7 @@ const GM={
 .dnav>ul{display:flex;list-style:none;margin:0;padding:0;gap:4px}
 .dnav>ul>li{display:flex;align-items:stretch}.dnav>ul>li.rel{position:relative}
 .dnav>ul>li>a{display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:700;text-decoration:none;color:#000}
-.dnav>ul>li:hover>a,.dnav>ul>li:focus-within>a{background:#e9e9e9}
+.dnav>ul>li:hover>a,.dnav>ul>li:focus-within>a,.dnav>ul>li.cur>a{background:#e9e9e9}
 .chev{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);display:inline-block}
 .mega,.sub{display:none}
 .dd:hover>.mega,.dd:focus-within>.mega,.dd:hover>.sub,.dd:focus-within>.sub{display:block}
