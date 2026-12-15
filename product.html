@@ -7,6 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="shop.css">
+<style>
+.gal .main{position:relative}
+.garr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1.5px solid #000;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;color:#000;z-index:2;transition:.2s}
+.garr:hover{background:#FFD600}
+.garr.prev{left:14px}.garr.next{right:14px}
+.garr svg{width:22px;height:22px}
+.dh{font-weight:800;font-size:18px;margin:26px 0 8px}
+@media(max-width:900px){.garr{width:42px;height:42px}.garr.prev{left:8px}.garr.next{right:8px}}
+</style>
 </head>
 <body>
 <header class="hdr"></header>
@@ -25,11 +34,12 @@ GM.load().then(d=>{
  document.title=p.name+" — "+p.lineName+" — Gold Miner";
  const spec=(isAcc?[]:[["Линейка",p.lineName],["Дизайн",p.name]]).concat(p.color?[["Цвет",p.color]]:[],p.spec);
  const kit=p.kit?p.kit.split(", ").map(k=>`<li>${k.charAt(0).toUpperCase()+k.slice(1)}</li>`).join(""):"";
+ const arr=imgs.length>1?`<button class="garr prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="garr next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`:"";
  root.innerHTML=`
 <div class="crumbs"><a href="catalog.html">Каталог</a> / <a href="catalog.html">${p.group}</a> / ${p.name}</div>
 <div class="pg">
 <div class="gal">
-<div class="main"><img id="big" src="${imgs[0]}" alt="${p.lineName} ${p.name}"></div>
+<div class="main"><img id="big" src="${imgs[0]}" alt="${p.lineName} ${p.name}">${arr}</div>
 <div class="ths" id="ths">${imgs.map((s,i)=>`<div class="th${i?"":" on"}" data-s="${s}"><img src="${s}" alt="" loading="lazy"></div>`).join("")}</div>
 </div>
 <div class="info">
@@ -37,13 +47,13 @@ GM.load().then(d=>{
 <h1>${p.name}</h1>
 <div class="price"><b>Цена</b>${GM.price(p)}</div>
 <p class="stock">${GM.stock(p.stock)}</p>
+<div class="dh">Описание</div>
 <p class="desc">${p.desc}</p>
 ${isAcc?"":`<div class="vars-l">Другие варианты ${p.lineName}: <b>${same.length-1}</b></div>
 <div class="vars">${same.map(x=>`<a class="sw${x.id===p.id?" on":""}" href="product.html?id=${x.id}" title="${x.name}${x.color?" — "+x.color:""}"><img src="${x.photo}" alt="${x.name}"></a>`).join("")}</div>`}
 <div class="btns">
-<button class="btn btn-gold" id="add">Добавить в заявку</button>
+<button class="btn btn-gold" id="add">Добавить в корзину</button>
 <button class="btn fav-btn${GM.fav.has(p.id)?" on":""}" type="button" data-fav="${p.id}" aria-pressed="${GM.fav.has(p.id)}">${GM.heart} В избранное</button>
-<a class="btn" href="request.html">Перейти к заявке</a>
 </div>
 <details open><summary>Характеристики</summary>
 <div class="spec">${spec.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>
@@ -51,9 +61,19 @@ ${isAcc?"":`<div class="vars-l">Другие варианты ${p.lineName}: <b>
 ${kit?`<details><summary>Комплектация</summary><ol>${kit}</ol></details>`:""}
 </div>
 </div>`;
- const big=document.getElementById("big"),ths=document.getElementById("ths");
- ths.onclick=e=>{const t=e.target.closest(".th");if(!t)return;big.src=t.dataset.s;ths.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",x===t))};
- document.getElementById("add").onclick=()=>{GM.cart.add(p.id);GM.toast("Добавлено в заявку","request.html","Открыть")};
+ const big=document.getElementById("big"),ths=document.getElementById("ths"),main=root.querySelector(".main");
+ let cur=0;
+ const go=i=>{cur=(i+imgs.length)%imgs.length;big.src=imgs[cur];ths.querySelectorAll(".th").forEach((x,k)=>x.classList.toggle("on",k===cur))};
+ ths.onclick=e=>{const t=e.target.closest(".th");if(!t)return;go([...ths.querySelectorAll(".th")].indexOf(t))};
+ if(imgs.length>1){
+  main.querySelector(".prev").onclick=()=>go(cur-1);
+  main.querySelector(".next").onclick=()=>go(cur+1);
+  document.addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
+  let sx=null;
+  main.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+  main.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?cur+1:cur-1)});
+ }
+ document.getElementById("add").onclick=()=>{GM.cart.add(p.id);GM.toast("Добавлено в корзину","request.html","Открыть");};
 });
 </script>
 </body>
