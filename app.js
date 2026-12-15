@@ -92,8 +92,8 @@ const GM={
 .dnav>ul>li>a{display:flex;align-items:center;gap:8px;padding:0 18px;font-weight:700;text-decoration:none;color:#000}
 .dnav>ul>li:hover>a,.dnav>ul>li:focus-within>a,.dnav>ul>li.cur>a{background:#e9e9e9}
 .chev{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);display:inline-block}
-.mega,.sub{display:none}
-.dd:hover>.mega,.dd:focus-within>.mega,.dd:hover>.sub,.dd:focus-within>.sub{display:block}
+.mega,.dnav .sub{display:none}
+.dd:hover>.mega,.dd:focus-within>.mega,.dnav .dd:hover>.sub,.dnav .dd:focus-within>.sub{display:block}
 .mega{position:absolute;left:0;right:0;top:100%;pointer-events:none}
 .mega>*{pointer-events:auto}
 .ml{position:absolute;top:0;left:var(--x,0px);width:300px;list-style:none;margin:0;padding:8px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.18)}
@@ -114,9 +114,9 @@ const GM={
 .mcards a:hover b{text-decoration:underline}
 .mph{background:#FFD600;display:grid;place-items:center;overflow:hidden}
 .mph img{width:100%;height:100%;object-fit:contain;padding:20px}
-.sub{position:absolute;left:0;top:100%;min-width:240px;background:#fff;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:8px}
-.sub a{display:block;padding:13px 16px;font-size:17px;font-weight:500;text-decoration:none;color:#000}
-.sub a:hover{background:#e9e9e9}
+.dnav .sub{position:absolute;left:0;top:100%;min-width:240px;background:#fff;box-shadow:0 16px 30px rgba(0,0,0,.18);padding:8px}
+.dnav .sub a{display:block;padding:13px 16px;font-size:17px;font-weight:500;text-decoration:none;color:#000}
+.dnav .sub a:hover{background:#e9e9e9}
 .hdr-r{display:flex;align-items:center;gap:4px}
 .ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#000;text-decoration:none}
 .ic:hover,.ic.on{background:#FFD600}
