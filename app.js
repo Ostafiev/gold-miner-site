@@ -42,11 +42,11 @@ const GM={
   h.innerHTML=`<div class="wrap hdr-in"><a class="logo" href="index.html"><img src="LOGO%20GM/logo-short-black-transparent.png" alt="Gold Miner — hookah &amp; stories"></a>
 <div class="dnav" role="navigation"><ul>
 <li class="dd"><a href="catalog.html">Каталог<i class="chev"></i></a><div class="mega"><ul class="ml" id="ml"><li><a href="catalog.html">Все товары</a></li></ul><div class="mps" id="mps"></div></div></li>
-<li class="dd rel"><a href="index.html#about">Информация<i class="chev"></i></a><div class="sub"><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div></li>
+<li class="dd rel"><a href="about.html">Информация<i class="chev"></i></a><div class="sub"><a href="wholesale.html">Оптовикам</a><a href="about.html">О нас</a><a href="index.html#faq">Вопросы и ответы</a></div></li>
 <li class="${pg==="stories.html"?"cur":""}"><a href="stories.html">Истории</a></li>
 </ul></div>
 <div class="hdr-r"><a class="ic${on("favorites.html")}" href="favorites.html" aria-label="Избранное">${HEART}<span class="cnt" id="fcnt" data-n="0">0</span></a><a class="ic${on("request.html")}" href="request.html" aria-label="Корзина">${CARTI}<span class="cnt" id="cnt" data-n="0">0</span></a><button class="burger" type="button" aria-label="Меню" aria-expanded="false"></button></div></div>
-<div class="mpanel"><a href="catalog.html">Каталог</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a><a href="index.html#faq">Вопросы и ответы</a><a href="stories.html">Истории</a></div>`;
+<div class="mpanel"><a href="catalog.html">Каталог</a><a href="wholesale.html">Оптовикам</a><a href="about.html">О нас</a><a href="index.html#faq">Вопросы и ответы</a><a href="stories.html">Истории</a></div>`;
   const b=h.querySelector(".burger");
   b.onclick=()=>{const o=h.classList.toggle("open");b.setAttribute("aria-expanded",o)};
   h.querySelector(".mpanel").onclick=e=>{if(e.target.closest("a")){h.classList.remove("open");b.setAttribute("aria-expanded","false")}};
@@ -77,7 +77,7 @@ const GM={
 <div class="wrap fg">
 <div><a class="logo" href="index.html"><img style="filter:url(#gmblk)" src="LOGO%20GM/logo-full-color-on-black.png" alt="Gold Miner — hookah &amp; stories"></a></div>
 <div><h4>Магазин</h4><a href="catalog.html">Каталог</a><a href="catalog.html">Конструктор</a><a href="request.html">Корзина</a><a href="favorites.html">Избранное</a></div>
-<div><h4>Покупателям</h4><a href="index.html#faq">Вопросы и ответы</a><a href="warranty.html">Гарантия</a><a href="wholesale.html">Оптовикам</a><a href="index.html#about">О нас</a></div>
+<div><h4>Покупателям</h4><a href="index.html#faq">Вопросы и ответы</a><a href="warranty.html">Гарантия</a><a href="wholesale.html">Оптовикам</a><a href="about.html">О нас</a></div>
 <div><h4>Связаться</h4><a href="tel:+79045461712">+7 904 546-17-12</a><a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a><a href="https://taplink.cc/goldminer" target="_blank" rel="noopener">Соцсети</a></div>
 </div>
 <div class="wrap" style="margin-top:40px;padding-top:24px;border-top:1px solid #333;font-size:12px;line-height:1.6;color:#8a8a8a">ИП Пронин А.В. · ИНН 667804015854 · ОГРНИП 319665800184056<br>623704, Свердловская обл., г. Берёзовский, ул. Декабристов, д. 2а</div>`},
