@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коллекция — Gold Miner</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+<style>
+.ch{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:48px 0 16px}
+.ch .tx{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.ch h1{font-size:clamp(44px,7vw,100px);text-transform:uppercase;line-height:1;margin:0}
+.ch .lead{font-size:20px;color:#333;max-width:560px}
+.ch .row{display:flex;gap:14px;flex-wrap:wrap}
+.ch .ph{border:1.5px solid #000;border-radius:32px;overflow:hidden;background:#FFD600;aspect-ratio:1/1;max-height:560px;width:100%}
+.ch .ph img{width:100%;height:100%;object-fit:cover}
+.kk{display:inline-block;background:#FFD600;border:1.5px solid #000;border-radius:999px;padding:6px 18px;font-weight:700;font-size:14px}
+.cf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.cf div{border:1.5px solid #000;border-radius:24px;padding:22px}
+.cf b{display:block;font-size:13px;text-transform:uppercase;color:#555;margin-bottom:8px}
+.cf span{font-size:18px;font-weight:700;line-height:1.3}
+.ct{max-width:760px;margin-top:56px;display:flex;flex-direction:column;gap:16px;font-size:18px;color:#333}
+.ct h2{font-size:clamp(26px,3.4vw,40px);text-transform:uppercase;margin:0 0 6px}
+#models{margin-top:64px}
+#models>h2,.oc>h2{font-size:clamp(28px,4vw,52px);text-transform:uppercase;margin:0 0 28px}
+.oc{margin:24px 0 80px}
+.co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.co a{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1.5px solid #000;border-radius:24px;padding:24px;text-decoration:none;background:#f5f5f5;transition:.2s}
+.co a:hover{background:#FFFBE0}
+.co b{font-size:24px;text-transform:uppercase}
+.co span{color:#555;font-size:15px}
+@media(max-width:900px){.ch{grid-template-columns:1fr;gap:28px;padding-top:24px}.ch .ph{order:-1;aspect-ratio:4/3}.ch .lead{font-size:17px}.cf,.co{grid-template-columns:1fr}.ct{margin-top:36px;font-size:17px}#models{margin-top:44px}}
+</style>
+</head>
+<body>
+<header class="hdr"></header>
+<main class="wrap" id="root"></main>
+<footer></footer>
+<script src="app.js"></script>
+<script>
+const root=document.getElementById("root");
+GM.cnt();
+Promise.all([GM.load(),fetch("collections.json").then(r=>r.json())]).then(([d,cols])=>{
+ const id=new URLSearchParams(location.search).get("c");
+ const c=cols.find(x=>x.id===id)||cols[0];
+ const items=d.products.filter(p=>p.group===c.group);
+ document.title=c.name+" — коллекция — Gold Miner";
+ const series=[...new Set(items.map(x=>x.lineName))];
+ const pl=(n,a,b,e)=>{const m=n%100,k=n%10;return n+" "+(m>10&&m<20?e:k===1?a:k>1&&k<5?b:e)};
+ root.innerHTML=`
+<div class="crumbs"><a href="catalog.html">Каталог</a> / Коллекции / ${c.name}</div>
+<section class="ch">
+<div class="tx"><span class="kk">${c.kicker}</span><h1>${c.name}</h1><p class="lead">${c.lead}</p>
+<div class="row"><a class="btn btn-gold" href="#models">Смотреть модели</a><a class="btn btn-ghost" href="catalog.html?g=${encodeURIComponent(c.group)}">В каталоге с фильтрами</a></div></div>
+<div class="ph"><img src="${c.image}" alt="${c.name}"></div>
+</section>
+<div class="cf">${c.features.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")}</div>
+<!-- ТЕКСТ-ЗАГЛУШКА: тексты коллекций в collections.json заменить на реальные -->
+<div class="ct"><h2>О коллекции</h2>${c.text.map(t=>`<p>${t}</p>`).join("")}</div>
+<section id="models"><h2>Модели · ${pl(items.length,"модель","модели","моделей")}</h2>
+${series.map(s=>{const g=items.filter(x=>x.lineName===s);return `<section class="line"><div class="line-h"><h2>${s}</h2></div><div class="grid">${g.map(GM.card).join("")}</div></section>`}).join("")}
+</section>
+<section class="oc"><h2>Другие коллекции</h2><div class="co">${cols.filter(x=>x.id!==c.id).map(x=>`<a href="collection.html?c=${x.id}"><div><b>${x.name}</b><br><span>${x.kicker}</span></div><span>→</span></a>`).join("")}</div></section>`;
+});
+</script>
+</body>
+</html>

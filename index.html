@@ -35,19 +35,18 @@ section{padding:80px 0}
 .head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:40px}
 .head .btn{min-height:48px;padding:0 28px;font-size:15px}
 .link{text-decoration:none;font-weight:500;border-bottom:1.5px solid #000;padding-bottom:2px}
-.cats{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:20px;min-height:680px}
-.cat{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:32px;border:1.5px solid #000;border-radius:32px;background:#f5f5f5;text-decoration:none;transition:.2s}
-.cat:hover{background:#FFFBE0}
-.cat.big{grid-row:1/3}
-.cat.gold{background:var(--gold)}.cat.gold:hover{background:var(--gold-hover)}
-.cat h3{font-size:clamp(30px,3.6vw,52px)}
-.cat .n{margin-top:10px;font-size:14px;color:var(--muted)}.cat.gold .n{color:#000}
-.cat .go{position:relative;z-index:1;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid #000;background:#fff;font-size:22px;font-weight:700}
-.cat > div:first-child{position:relative;z-index:1}
-.pics{position:absolute;right:20px;bottom:0;height:72%;display:flex;align-items:flex-end}
-.cat.big .pics{height:82%}
-.pics img{height:100%;width:auto;max-width:none;object-fit:contain}
-.pics img+img{margin-left:-36px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.col{display:flex;flex-direction:column;border:1.5px solid #000;border-radius:28px;overflow:hidden;background:#f5f5f5;text-decoration:none;transition:.2s}
+.col:hover{background:#FFFBE0}
+.col .im{aspect-ratio:4/5;background:var(--gold);overflow:hidden;border-bottom:1.5px solid #000}
+.col .im img{width:100%;height:100%;object-fit:cover}
+.col.acc .im{background:#ececec;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:24px 16px 0}
+.col.acc .im img{height:78%;width:auto;max-width:none;object-fit:contain}
+.col.acc .im img+img{margin-left:-20px}
+.col .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.col h3{font-size:clamp(22px,2vw,28px)}
+.col .kk{color:var(--muted);font-size:14px}
+.col .go{margin-top:auto;padding-top:10px;font-weight:700;font-size:15px}
 .slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:#000 #eee;cursor:grab}
 .slider.drag{cursor:grabbing;scroll-snap-type:none}
 .slider .cw{flex:0 0 calc((100% - 60px)/4);min-width:0;scroll-snap-align:start}
@@ -89,7 +88,8 @@ footer .logo img{height:180px;width:auto;max-width:100%}
 footer h4{margin:0 0 16px;font-size:14px;text-transform:uppercase;color:#fff}
 footer a{display:block;text-decoration:none;color:#bdbdbd;margin-bottom:10px}footer a:hover{color:var(--gold);text-decoration:underline}
 footer a.logo{display:inline-block;margin-bottom:0}
-@media(max-width:900px){nav a:not(.cart){display:none}.slider .cw{flex-basis:calc((100% - 20px)/2.3)}.feat,.fg,.about{grid-template-columns:1fr}.hero{display:block;min-height:0;background:#fff}.hero::before{position:static;display:block;inset:auto;height:68vw;min-height:280px;max-height:460px;background:url("extra/hero-m.png") center 25%/cover no-repeat;border-bottom:1.5px solid #000}.hero .wrap{padding:32px 0 44px}.hero h1{font-size:clamp(34px,10vw,52px)}.hero p{font-size:17px}.hero .row{margin-top:26px}.hero .btn{flex:1 1 100%;min-height:60px}.head{align-items:flex-start;flex-wrap:wrap}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cats{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.cat,.cat.big{grid-row:auto;min-height:300px;padding:24px}.cat.big{min-height:380px}.about .ph{min-height:340px}.about .nums{grid-template-columns:1fr}.faq details{padding:0 20px}.faq summary{font-size:15px}}
+@media(max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){nav a:not(.cart){display:none}.slider .cw{flex-basis:calc((100% - 20px)/2.3)}.feat,.fg,.about{grid-template-columns:1fr}.hero{display:block;min-height:0;background:#fff}.hero::before{position:static;display:block;inset:auto;height:68vw;min-height:280px;max-height:460px;background:url("extra/hero-m.png") center 25%/cover no-repeat;border-bottom:1.5px solid #000}.hero .wrap{padding:32px 0 44px}.hero h1{font-size:clamp(34px,10vw,52px)}.hero p{font-size:17px}.hero .row{margin-top:26px}.hero .btn{flex:1 1 100%;min-height:60px}.head{align-items:flex-start;flex-wrap:wrap}.hdr-in{height:68px}.logo img{height:40px}footer .logo img{height:140px}.cols{grid-template-columns:1fr}.about .ph{min-height:340px}.about .nums{grid-template-columns:1fr}.faq details{padding:0 20px}.faq summary{font-size:15px}}
 </style>
 </head>
 <body>
@@ -99,16 +99,12 @@ footer a.logo{display:inline-block;margin-bottom:0}
 <div class="hero"><div class="wrap">
 <h1>Кальян<br>со своей<br>историей</h1>
 <p>Шахты Freestyle, Saint-P и Lil.<br>Сделано на Урале.</p>
-<div class="row"><a class="btn btn-gold" href="catalog.html">Смотреть каталог</a><a class="btn btn-soft" href="#catalog">Коллекция</a></div>
+<div class="row"><a class="btn btn-gold" href="catalog.html">Смотреть каталог</a><a class="btn btn-soft" href="#collections">Коллекция</a></div>
 </div></div>
 
-<section id="catalog"><div class="wrap">
-<div class="head"><h2>Каталог</h2><a class="btn btn-ghost" href="catalog.html">Перейти</a></div>
-<div class="cats">
-<a class="cat big" href="catalog.html"><div><h3>Шахты</h3><p class="n" id="n-shaft"></p></div><span class="go">→</span><div class="pics"><img src="products/sp-lava.webp" alt=""><img src="products/fsc-speed.webp" alt=""><img src="products/lm-yellow.webp" alt=""></div></a>
-<a class="cat" href="catalog.html?g=%D0%90%D0%BA%D1%81%D0%B5%D1%81%D1%81%D1%83%D0%B0%D1%80%D1%8B"><div><h3>Аксессуары</h3><p class="n" id="n-acc"></p></div><span class="go">→</span><div class="pics"><img src="extra/bag.webp" alt=""><img src="extra/flask.webp" alt=""></div></a>
-<a class="cat gold" href="catalog.html"><div><h3>Комплекты</h3><p class="n">Шахта + колба + сумка</p></div><span class="go">→</span><div class="pics"><img src="products/lm-black.webp" alt=""><img src="extra/flask.webp" alt=""><img src="extra/bag.webp" alt=""></div></a>
-</div></div></section>
+<section id="collections"><div class="wrap">
+<div class="head"><h2>Коллекции</h2><a class="btn btn-ghost" href="catalog.html">Перейти</a></div>
+<div class="cols" id="cols"></div></div></section>
 
 <section id="popular" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>Популярное</h2><a class="link" id="all" href="catalog.html">Все модели</a></div>
@@ -129,7 +125,7 @@ footer a.logo{display:inline-block;margin-bottom:0}
 <section id="faq" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>Вопросы и ответы</h2></div>
 <div class="faq">
-<details><summary>Как заказать</summary><div class="a"><p>1. Выберите шахту и аксессуары в каталоге и нажмите «Добавить в заявку».</p><p>2. Отправьте заявку.</p><p>3. Менеджер свяжется с вами, уточнит детали и согласует доставку.</p></div></details>
+<details><summary>Как заказать</summary><div class="a"><p>1. Выберите шахту и аксессуары в каталоге и нажмите «Добавить в корзину».</p><p>2. Откройте корзину и отправьте заказ.</p><p>3. Менеджер свяжется с вами, уточнит детали и согласует доставку.</p></div></details>
 <details><summary>Что входит в комплект шахты</summary><div class="a"><p>Шахта, фирменный мундштук, блюдце, уплотнители для колбы и чаши, шланг и подарочная упаковка. Точный состав указан на странице каждой линейки.</p></div></details>
 <details><summary>Какая гарантия</summary><div class="a"><p>12 месяцев на детали из нержавеющей стали и полиацеталя. 6 месяцев на деревянные и алюминиевые детали и лакокрасочные покрытия.</p><p><a href="warranty.html">Подробнее о гарантии</a></p></div></details>
 <details><summary>Как обратиться по гарантии</summary><div class="a"><p>Напишите на <a href="mailto:gmhookah@yandex.ru">gmhookah@yandex.ru</a>: приложите фото чека, укажите магазин, опишите проблему с фото или видео и оставьте номер телефона. Мы свяжемся с вами в течение 7 дней.</p></div></details>
@@ -148,13 +144,15 @@ footer a.logo{display:inline-block;margin-bottom:0}
 <script>
 GM.cnt();
 const pl=(n,a,b,c)=>{const m=n%100,k=n%10;return n+" "+(m>10&&m<20?c:k===1?a:k>1&&k<5?b:c)};
-GM.load().then(d=>{
+Promise.all([GM.load(),fetch("collections.json").then(r=>r.json())]).then(([d,cols])=>{
  const ids=["fsc-speed","sp-lava","lm-yellow","ld-black-and-yellow","fsb-wolf","fsc-skull","sp-angel","sp-black","ld-camouflage","lm-black"];
  document.getElementById("feat").innerHTML=ids.map(i=>d.products.find(p=>p.id===i)).filter(Boolean).map(GM.card).join("");
  document.getElementById("all").textContent="Все модели ("+d.products.length+")";
  const acc=d.products.filter(p=>p.line==="acc").length;
- document.getElementById("n-shaft").textContent=pl(d.products.length-acc,"модель","модели","моделей");
- document.getElementById("n-acc").textContent=pl(acc,"товар","товара","товаров");
+ document.getElementById("cols").innerHTML=cols.map(c=>{
+  const n=d.products.filter(p=>p.group===c.group).length;
+  return `<a class="col" href="collection.html?c=${c.id}"><div class="im"><img src="${c.image}" alt="${c.name}" loading="lazy"></div><div class="bd"><h3>${c.name}</h3><p class="kk">${c.kicker}</p><span class="go">${pl(n,"модель","модели","моделей")} →</span></div></a>`}).join("")+
+  `<a class="col acc" href="catalog.html?g=%D0%90%D0%BA%D1%81%D0%B5%D1%81%D1%81%D1%83%D0%B0%D1%80%D1%8B"><div class="im"><img src="extra/bag.webp" alt="" loading="lazy"><img src="extra/flask.webp" alt="" loading="lazy"></div><div class="bd"><h3>Аксессуары</h3><p class="kk">Сумка и колба для Lil</p><span class="go">${pl(acc,"товар","товара","товаров")} →</span></div></a>`;
 });
 (function(){
  const sl=document.getElementById("feat");let dn=false,sx=0,s0=0,moved=false;
